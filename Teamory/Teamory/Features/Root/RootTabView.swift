@@ -43,9 +43,7 @@ struct RootTabView: View {
             .ignoresSafeArea(.container, edges: .bottom)
         }
         .sheet(isPresented: $showCreatePost) {
-            NavigationStack {
-                UnderDevelopmentView(title: "모집글 작성")
-            }
+            CreatePostView {}
         }
     }
 
