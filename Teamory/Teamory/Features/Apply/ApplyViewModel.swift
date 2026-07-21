@@ -16,9 +16,26 @@ final class ApplyViewModel {
     var isSubmitting = false
 
     let introductionLimit = 500
+    let isEditing: Bool
 
-    init(post: RecruitmentPost) {
+    init(post: RecruitmentPost, existingApplication: ApplicationDraft? = nil) {
         self.post = post
+        self.isEditing = existingApplication != nil
+        if let existingApplication {
+            self.selectedPositions = existingApplication.selectedPositions
+            self.selectedTechStack = existingApplication.selectedTechStack
+            self.introduction = existingApplication.introduction
+            self.portfolioURL = existingApplication.portfolioURL
+        }
+    }
+
+    var draft: ApplicationDraft {
+        ApplicationDraft(
+            selectedPositions: selectedPositions,
+            selectedTechStack: selectedTechStack,
+            introduction: introduction,
+            portfolioURL: portfolioURL
+        )
     }
 
     var canSubmit: Bool {

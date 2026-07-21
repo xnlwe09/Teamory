@@ -45,8 +45,8 @@ struct PostDetailView: View {
             applyButton
         }
         .navigationDestination(for: ApplyRoute.self) { route in
-            ApplyView(post: route.post) {
-                viewModel.didSubmitApplication()
+            ApplyView(post: route.post, existingApplication: route.existingApplication) { draft in
+                viewModel.didSubmitApplication(draft)
             }
         }
         .confirmationDialog(
@@ -180,12 +180,22 @@ struct PostDetailView: View {
     @ViewBuilder
     private var applyButton: some View {
         if viewModel.hasApplied {
-            Button {
-                viewModel.cancelButtonTapped()
-            } label: {
-                applyButtonLabel(title: "지원 취소하기", background: Theme.Color.textTertiary)
+            HStack(spacing: 10) {
+                NavigationLink(value: ApplyRoute(post: viewModel.post, existingApplication: viewModel.application)) {
+                    Image(systemName: "pencil")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Theme.Color.brand)
+                        .frame(width: 52, height: 52)
+                        .background(Theme.Color.brand.opacity(0.1), in: Circle())
+                }
+
+                Button {
+                    viewModel.cancelButtonTapped()
+                } label: {
+                    applyButtonLabel(title: "지원 취소하기", background: Theme.Color.textTertiary)
+                }
+                .disabled(viewModel.isSubmitting)
             }
-            .disabled(viewModel.isSubmitting)
             .padding(.horizontal, 20)
             .padding(.top, 12)
             .background(Theme.Color.surface)

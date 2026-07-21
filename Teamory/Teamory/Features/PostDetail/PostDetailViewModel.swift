@@ -10,6 +10,7 @@ import Observation
 final class PostDetailViewModel {
     var post: RecruitmentPost
     var hasApplied: Bool = false
+    var application: ApplicationDraft?
     var showCancelConfirmation: Bool = false
     var isSubmitting: Bool = false
 
@@ -25,7 +26,8 @@ final class PostDetailViewModel {
         showCancelConfirmation = true
     }
 
-    func didSubmitApplication() {
+    func didSubmitApplication(_ draft: ApplicationDraft) {
+        application = draft
         hasApplied = true
     }
 
@@ -39,5 +41,6 @@ final class PostDetailViewModel {
         // TODO: Supabase 연동 후 실제 지원 취소 API 호출로 교체
         try? await Task.sleep(for: .milliseconds(300))
         hasApplied = false
+        application = nil
     }
 }

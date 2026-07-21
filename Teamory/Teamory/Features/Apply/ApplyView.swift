@@ -10,10 +10,10 @@ struct ApplyView: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isIntroductionFocused: Bool
 
-    let onSubmitted: () -> Void
+    let onSubmitted: (ApplicationDraft) -> Void
 
-    init(post: RecruitmentPost, onSubmitted: @escaping () -> Void) {
-        _viewModel = State(initialValue: ApplyViewModel(post: post))
+    init(post: RecruitmentPost, existingApplication: ApplicationDraft? = nil, onSubmitted: @escaping (ApplicationDraft) -> Void) {
+        _viewModel = State(initialValue: ApplyViewModel(post: post, existingApplication: existingApplication))
         self.onSubmitted = onSubmitted
     }
 
@@ -29,7 +29,7 @@ struct ApplyView: View {
             .padding(20)
         }
         .background(Theme.Color.surface)
-        .navigationTitle("지원하기")
+        .navigationTitle(viewModel.isEditing ? "지원서 수정" : "지원하기")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             submitButton
@@ -151,11 +151,11 @@ struct ApplyView: View {
         Button {
             Task {
                 await viewModel.submit()
-                onSubmitted()
+                onSubmitted(viewModel.draft)
                 dismiss()
             }
         } label: {
-            Text("지원서 제출")
+            Text(viewModel.isEditing ? "수정 완료" : "지원서 제출")
                 .font(.scDream(size: 16, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
@@ -174,6 +174,6 @@ struct ApplyView: View {
 
 #Preview {
     NavigationStack {
-        ApplyView(post: MockPostRepository.posts[0]) {}
+        ApplyView(post: MockPostRepository.posts[0]) { _ in }
     }
 }
