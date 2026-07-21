@@ -9,7 +9,7 @@ import SwiftUI
 struct TeamoryApp: App {
     var body: some Scene {
         WindowGroup {
-            RootTabView()
+            AppRootView()
         }
     }
 }
