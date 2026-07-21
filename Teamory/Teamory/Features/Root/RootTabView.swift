@@ -6,39 +6,43 @@
 import SwiftUI
 
 struct RootTabView: View {
+    @State private var selection: TabItem = .home
+    @State private var showCreatePost = false
+
     var body: some View {
-        TabView {
-            Tab("홈", systemImage: "house.fill") {
-                NavigationStack {
-                    HomeView()
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                CustomTabBar(selection: $selection, showChatBadge: true) {
+                    showCreatePost = true
                 }
             }
-
-            Tab("검색", systemImage: "magnifyingglass") {
-                NavigationStack {
-                    UnderDevelopmentView(title: "검색")
-                }
-            }
-
-            Tab("모집", systemImage: "plus.circle.fill") {
+            .sheet(isPresented: $showCreatePost) {
                 NavigationStack {
                     UnderDevelopmentView(title: "모집글 작성")
                 }
             }
+    }
 
-            Tab("채팅", systemImage: "message.fill") {
-                NavigationStack {
-                    UnderDevelopmentView(title: "채팅")
-                }
+    @ViewBuilder
+    private var content: some View {
+        switch selection {
+        case .home:
+            NavigationStack {
+                HomeView()
             }
-
-            Tab("MY", systemImage: "person.fill") {
-                NavigationStack {
-                    UnderDevelopmentView(title: "MY")
-                }
+        case .search:
+            NavigationStack {
+                UnderDevelopmentView(title: "검색")
+            }
+        case .chat:
+            NavigationStack {
+                UnderDevelopmentView(title: "채팅")
+            }
+        case .my:
+            NavigationStack {
+                UnderDevelopmentView(title: "MY")
             }
         }
-        .tint(Theme.Color.brand)
     }
 }
 
