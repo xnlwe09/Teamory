@@ -21,24 +21,16 @@ final class PostDetailViewModel {
         post.isBookmarked.toggle()
     }
 
-    func primaryActionTapped() {
-        if hasApplied {
-            showCancelConfirmation = true
-        } else {
-            Task { await apply() }
-        }
+    func cancelButtonTapped() {
+        showCancelConfirmation = true
+    }
+
+    func didSubmitApplication() {
+        hasApplied = true
     }
 
     func confirmCancelApplication() {
         Task { await cancelApplication() }
-    }
-
-    private func apply() async {
-        isSubmitting = true
-        defer { isSubmitting = false }
-        // TODO: Supabase 연동 후 실제 지원 API 호출로 교체
-        try? await Task.sleep(for: .milliseconds(300))
-        hasApplied = true
     }
 
     private func cancelApplication() async {

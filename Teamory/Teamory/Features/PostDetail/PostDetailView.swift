@@ -44,6 +44,11 @@ struct PostDetailView: View {
         .safeAreaInset(edge: .bottom) {
             applyButton
         }
+        .navigationDestination(for: ApplyRoute.self) { route in
+            ApplyView(post: route.post) {
+                viewModel.didSubmitApplication()
+            }
+        }
         .confirmationDialog(
             "지원을 취소하시겠어요?",
             isPresented: $viewModel.showCancelConfirmation,
@@ -172,24 +177,35 @@ struct PostDetailView: View {
         }
     }
 
+    @ViewBuilder
     private var applyButton: some View {
-        Button {
-            viewModel.primaryActionTapped()
-        } label: {
-            Text(viewModel.hasApplied ? "지원 취소하기" : "지원하기")
-                .font(.scDream(size: 16, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background(
-                    viewModel.hasApplied ? Theme.Color.textTertiary : Theme.Color.brand,
-                    in: RoundedRectangle(cornerRadius: Theme.Radius.button)
-                )
+        if viewModel.hasApplied {
+            Button {
+                viewModel.cancelButtonTapped()
+            } label: {
+                applyButtonLabel(title: "지원 취소하기", background: Theme.Color.textTertiary)
+            }
+            .disabled(viewModel.isSubmitting)
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .background(Theme.Color.surface)
+        } else {
+            NavigationLink(value: ApplyRoute(post: viewModel.post)) {
+                applyButtonLabel(title: "지원하기", background: Theme.Color.brand)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .background(Theme.Color.surface)
         }
-        .disabled(viewModel.isSubmitting)
-        .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .background(Theme.Color.surface)
+    }
+
+    private func applyButtonLabel(title: String, background: Color) -> some View {
+        Text(title)
+            .font(.scDream(size: 16, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .background(background, in: RoundedRectangle(cornerRadius: Theme.Radius.button))
     }
 }
 
