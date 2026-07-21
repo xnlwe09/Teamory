@@ -8,13 +8,14 @@ import SwiftUI
 struct CustomTabBar: View {
     @Binding var selection: TabItem
     var showChatBadge: Bool = false
+    var bottomInset: CGFloat = 0
     let onTapRecruit: () -> Void
 
     private let leadingItems: [TabItem] = [.home, .search]
     private let trailingItems: [TabItem] = [.chat, .my]
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .top) {
             HStack(spacing: 0) {
                 ForEach(leadingItems, id: \.self) { item in
                     tabButton(item)
@@ -30,16 +31,17 @@ struct CustomTabBar: View {
             .padding(.horizontal, 12)
             .padding(.top, 10)
             .padding(.bottom, 6)
-            .background(
-                Theme.Color.surface
-                    .clipShape(UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24))
-                    .ignoresSafeArea(edges: .bottom)
-                    .shadow(color: .black.opacity(0.06), radius: 12, y: -4)
-            )
 
             recruitButton
                 .offset(y: -22)
         }
+        .padding(.bottom, bottomInset)
+        .frame(maxWidth: .infinity)
+        .background(
+            Theme.Color.surface
+                .clipShape(UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24))
+                .shadow(color: .black.opacity(0.06), radius: 12, y: -4)
+        )
     }
 
     private func tabButton(_ item: TabItem) -> some View {
