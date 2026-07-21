@@ -1,0 +1,213 @@
+//
+//  PostDetailView.swift
+//  Teamory
+//
+
+import SwiftUI
+
+struct PostDetailView: View {
+    @State private var viewModel: PostDetailViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    init(post: RecruitmentPost) {
+        _viewModel = State(initialValue: PostDetailViewModel(post: post))
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                cover
+
+                VStack(alignment: .leading, spacing: 24) {
+                    header
+                    organizerCard
+                    memberProgress
+                    infoBoxes
+                    descriptionSection
+                    positionsSection
+                    techStackSection
+                }
+                .padding(20)
+            }
+        }
+        .background(Theme.Color.surface)
+        .ignoresSafeArea(edges: .top)
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaInset(edge: .bottom) {
+            applyButton
+        }
+        .confirmationDialog(
+            "지원을 취소하시겠어요?",
+            isPresented: $viewModel.showCancelConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("지원 취소", role: .destructive) {
+                viewModel.confirmCancelApplication()
+            }
+            Button("닫기", role: .cancel) {}
+        }
+    }
+
+    private var cover: some View {
+        RecruitmentCoverView(category: viewModel.post.category, height: 260)
+            .overlay(alignment: .top) {
+                HStack {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "chevron.left")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.black.opacity(0.7))
+                            .frame(width: 36, height: 36)
+                            .background(.white, in: Circle())
+                    }
+
+                    Spacer()
+
+                    BookmarkButton(isBookmarked: viewModel.post.isBookmarked) {
+                        viewModel.toggleBookmark()
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 56)
+            }
+    }
+
+    private var header: some View {
+        HStack(alignment: .top) {
+            Text(viewModel.post.title)
+                .font(.system(size: 21, weight: .bold))
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 8)
+
+            Text(viewModel.post.dDayText)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Theme.Color.brand)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(Capsule().fill(Theme.Color.brand.opacity(0.1)))
+        }
+    }
+
+    private var organizerCard: some View {
+        HStack(spacing: 12) {
+            Circle()
+                .fill(Theme.Color.brand.opacity(0.15))
+                .frame(width: 44, height: 44)
+                .overlay(
+                    Text(viewModel.post.organizer.initial)
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(Theme.Color.brand)
+                )
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(viewModel.post.organizer.name)
+                    .font(.system(size: 15, weight: .semibold))
+                Text(viewModel.post.organizer.role)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Theme.Color.textTertiary)
+            }
+
+            Spacer()
+
+            Button("프로필") {}
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Theme.Color.brand)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(Capsule().fill(Theme.Color.brand.opacity(0.1)))
+        }
+        .padding(14)
+        .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var memberProgress: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("팀원 현황")
+                    .font(.system(size: 15, weight: .semibold))
+                Spacer()
+                Text("\(viewModel.post.currentMembers) / \(viewModel.post.maxMembers)명")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(Theme.Color.brand)
+            }
+
+            ProgressView(value: Double(viewModel.post.currentMembers), total: Double(viewModel.post.maxMembers))
+                .tint(Theme.Color.brand)
+        }
+    }
+
+    private var infoBoxes: some View {
+        HStack(spacing: 10) {
+            infoBox(title: "지역", value: viewModel.post.region, systemImage: "mappin.circle")
+            infoBox(title: "활동 방식", value: viewModel.post.activityType.rawValue, systemImage: "house")
+        }
+    }
+
+    private func infoBox(title: String, value: String, systemImage: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label(title, systemImage: systemImage)
+                .font(.system(size: 12.5))
+                .foregroundStyle(Theme.Color.textTertiary)
+            Text(value)
+                .font(.system(size: 15, weight: .bold))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var descriptionSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("모집 소개")
+                .font(.system(size: 17, weight: .bold))
+            Text(viewModel.post.description)
+                .font(.system(size: 14.5))
+                .foregroundStyle(Theme.Color.textSecondary)
+                .lineSpacing(4)
+        }
+    }
+
+    private var positionsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("모집 포지션")
+                .font(.system(size: 17, weight: .bold))
+            FlowTags(tags: viewModel.post.positions, style: .blue)
+        }
+    }
+
+    private var techStackSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("기술 스택")
+                .font(.system(size: 17, weight: .bold))
+            FlowTags(tags: viewModel.post.techStack, style: .gray)
+        }
+    }
+
+    private var applyButton: some View {
+        Button {
+            viewModel.primaryActionTapped()
+        } label: {
+            Text(viewModel.hasApplied ? "지원 취소하기" : "지원하기")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 16)
+                .background(
+                    viewModel.hasApplied ? Theme.Color.textTertiary : Theme.Color.brand,
+                    in: RoundedRectangle(cornerRadius: Theme.Radius.button)
+                )
+        }
+        .disabled(viewModel.isSubmitting)
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .background(Theme.Color.surface)
+    }
+}
+
+#Preview {
+    NavigationStack {
+        PostDetailView(post: MockPostRepository.posts[0])
+    }
+}
