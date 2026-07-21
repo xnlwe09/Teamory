@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		85071B3A300F7B3F00E5CE80 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B3B300F7B3F00E5CE80 /* Supabase */; };
+		85071B3C300F7B4B00E5CE80 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B3D300F7B4B00E5CE80 /* Nuke */; };
+		85071B3E300F7B4B00E5CE80 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B3F300F7B4B00E5CE80 /* NukeUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		85071B1C300F076A00E5CE80 /* Teamory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Teamory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +29,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				85071B3A300F7B3F00E5CE80 /* Supabase in Frameworks */,
+				85071B3C300F7B4B00E5CE80 /* Nuke in Frameworks */,
+				85071B3E300F7B4B00E5CE80 /* NukeUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +74,9 @@
 			);
 			name = Teamory;
 			packageProductDependencies = (
+				85071B3B300F7B3F00E5CE80 /* Supabase */,
+				85071B3D300F7B4B00E5CE80 /* Nuke */,
+				85071B3F300F7B4B00E5CE80 /* NukeUI */,
 			);
 			productName = Teamory;
 			productReference = 85071B1C300F076A00E5CE80 /* Teamory.app */;
@@ -94,6 +106,10 @@
 			);
 			mainGroup = 85071B13300F076A00E5CE80;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				85071B39300F7B3F00E5CE80 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				85071B41300F7B4B00E5CE80 /* XCRemoteSwiftPackageReference "Nuke" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 85071B1D300F076A00E5CE80 /* Products */;
 			projectDirPath = "";
@@ -332,6 +348,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		85071B39300F7B3F00E5CE80 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+		85071B41300F7B4B00E5CE80 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		85071B3B300F7B3F00E5CE80 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 85071B39300F7B3F00E5CE80 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		85071B3D300F7B4B00E5CE80 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 85071B41300F7B4B00E5CE80 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
+		};
+		85071B3F300F7B4B00E5CE80 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 85071B41300F7B4B00E5CE80 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 85071B14300F076A00E5CE80 /* Project object */;
 }
