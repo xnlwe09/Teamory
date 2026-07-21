@@ -10,6 +10,8 @@ struct CreatePostView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isMinCustomInput = false
     @State private var isMaxCustomInput = false
+    @State private var minMembersText = ""
+    @State private var maxMembersText = ""
 
     let onPosted: () -> Void
 
@@ -150,18 +152,20 @@ struct CreatePostView: View {
                 memberCountField(
                     title: "최소",
                     value: Binding(get: { viewModel.minMembers }, set: { viewModel.setMinMembers($0) }),
-                    isCustomInput: $isMinCustomInput
+                    isCustomInput: $isMinCustomInput,
+                    customText: $minMembersText
                 )
                 memberCountField(
                     title: "최대",
                     value: Binding(get: { viewModel.maxMembers }, set: { viewModel.setMaxMembers($0) }),
-                    isCustomInput: $isMaxCustomInput
+                    isCustomInput: $isMaxCustomInput,
+                    customText: $maxMembersText
                 )
             }
         }
     }
 
-    private func memberCountField(title: String, value: Binding<Int>, isCustomInput: Binding<Bool>) -> some View {
+    private func memberCountField(title: String, value: Binding<Int>, isCustomInput: Binding<Bool>, customText: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.scDream(size: 12.5))
@@ -169,9 +173,14 @@ struct CreatePostView: View {
 
             if isCustomInput.wrappedValue {
                 HStack {
-                    TextField("인원", value: value, format: .number)
+                    TextField("직접 입력", text: customText)
                         .font(.scDream(size: 15, weight: .medium))
                         .keyboardType(.numberPad)
+                        .onChange(of: customText.wrappedValue) { _, newValue in
+                            if let number = Int(newValue) {
+                                value.wrappedValue = number
+                            }
+                        }
                     Text("명")
                         .font(.scDream(size: 15, weight: .medium))
                         .foregroundStyle(.primary)
@@ -195,6 +204,7 @@ struct CreatePostView: View {
                     }
                     Divider()
                     Button("직접 입력") {
+                        customText.wrappedValue = ""
                         isCustomInput.wrappedValue = true
                     }
                 } label: {
