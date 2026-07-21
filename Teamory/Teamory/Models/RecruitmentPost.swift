@@ -5,7 +5,7 @@
 
 import Foundation
 
-enum RecruitmentCategory: String, CaseIterable, Identifiable {
+enum RecruitmentCategory: String, CaseIterable, Identifiable, Hashable {
     case all = "전체"
     case hackathon = "해커톤"
     case contest = "공모전"
@@ -17,20 +17,20 @@ enum RecruitmentCategory: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
-enum ActivityType: String {
+enum ActivityType: String, Hashable {
     case offline = "대면"
     case online = "비대면"
     case hybrid = "혼합"
 }
 
-struct Organizer: Identifiable {
+struct Organizer: Identifiable, Hashable {
     let id: UUID = UUID()
     let name: String
     let role: String
     let initial: String
 }
 
-struct RecruitmentPost: Identifiable {
+struct RecruitmentPost: Identifiable, Hashable {
     let id: UUID = UUID()
     let category: RecruitmentCategory
     let title: String
