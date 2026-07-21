@@ -14,7 +14,7 @@ struct UnderDevelopmentView: View {
             Image(systemName: "hammer")
                 .font(.system(size: 32, weight: .medium))
                 .foregroundStyle(Theme.Color.textTertiary)
-            Text("This feature is currently under development.")
+            Text("준비 중인 기능이에요")
                 .font(.scDream(size: 15, weight: .medium))
                 .foregroundStyle(Theme.Color.textSecondary)
                 .multilineTextAlignment(.center)
