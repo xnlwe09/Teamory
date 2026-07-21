@@ -7,6 +7,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
+    @Environment(\.tabBarBottomInset) private var tabBarBottomInset
 
     var body: some View {
         ScrollView {
@@ -30,6 +31,12 @@ struct HomeView: View {
         .background(Theme.Color.surface)
         .safeAreaInset(edge: .top, spacing: 0) {
             logoBar
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Color.clear.frame(height: tabBarBottomInset)
+        }
+        .navigationDestination(for: RecruitmentPost.self) { post in
+            PostDetailView(post: post)
         }
         .task {
             await viewModel.loadPosts()
@@ -90,9 +97,7 @@ struct HomeView: View {
 
             LazyVStack(spacing: 16) {
                 ForEach(viewModel.filteredPosts) { post in
-                    NavigationLink {
-                        PostDetailView(post: post)
-                    } label: {
+                    NavigationLink(value: post) {
                         RecruitmentPostCard(post: post) {
                             viewModel.toggleBookmark(for: post.id)
                         }
