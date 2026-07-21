@@ -11,6 +11,8 @@ enum RecruitmentCategory: String, CaseIterable, Identifiable {
     case contest = "공모전"
     case capstone = "졸업프로젝트"
     case teamProject = "팀프로젝트"
+    case study = "스터디"
+    case etc = "기타"
 
     var id: String { rawValue }
 }
