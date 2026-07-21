@@ -1,0 +1,47 @@
+//
+//  RecruitmentPost.swift
+//  Teamory
+//
+
+import Foundation
+
+enum RecruitmentCategory: String, CaseIterable, Identifiable {
+    case all = "전체"
+    case hackathon = "해커톤"
+    case contest = "공모전"
+    case capstone = "졸업프로젝트"
+    case teamProject = "팀프로젝트"
+
+    var id: String { rawValue }
+}
+
+enum ActivityType: String {
+    case offline = "대면"
+    case online = "비대면"
+    case hybrid = "혼합"
+}
+
+struct Organizer: Identifiable {
+    let id: UUID = UUID()
+    let name: String
+    let role: String
+    let initial: String
+}
+
+struct RecruitmentPost: Identifiable {
+    let id: UUID = UUID()
+    let category: RecruitmentCategory
+    let title: String
+    let deadlineInDays: Int
+    let organizer: Organizer
+    let currentMembers: Int
+    let maxMembers: Int
+    let region: String
+    let activityType: ActivityType
+    let description: String
+    let positions: [String]
+    let techStack: [String]
+    var isBookmarked: Bool = false
+
+    var dDayText: String { "D-\(deadlineInDays)" }
+}
