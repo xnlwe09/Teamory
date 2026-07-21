@@ -1,0 +1,111 @@
+//
+//  HomeView.swift
+//  Teamory
+//
+
+import SwiftUI
+
+struct HomeView: View {
+    @State private var viewModel = HomeViewModel()
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                greeting
+
+                HStack(spacing: 10) {
+                    ForEach(viewModel.stats) { stat in
+                        StatCardView(stat: stat)
+                    }
+                }
+
+                categoryFilter
+
+                postSection
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
+            .padding(.bottom, 24)
+        }
+        .background(Theme.Color.surface)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            logoBar
+        }
+        .task {
+            await viewModel.loadPosts()
+        }
+    }
+
+    private var logoBar: some View {
+        HStack {
+            Image("Logo")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 22)
+            Spacer()
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background(Theme.Color.surface)
+    }
+
+    private var greeting: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("안녕하세요, \(viewModel.userName)님 👋")
+                .font(.system(size: 15))
+                .foregroundStyle(Theme.Color.textTertiary)
+            Text("지금 팀원을 찾고\n계신가요?")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var categoryFilter: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(RecruitmentCategory.allCases) { category in
+                    Button {
+                        viewModel.selectedCategory = category
+                    } label: {
+                        CategoryFilterChip(title: category.rawValue, isSelected: viewModel.selectedCategory == category)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .scrollClipDisabled()
+    }
+
+    private var postSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("모집 중인 팀")
+                    .font(.system(size: 18, weight: .bold))
+                Spacer()
+                Text("\(viewModel.filteredPosts.count)개")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Theme.Color.brand)
+            }
+
+            LazyVStack(spacing: 16) {
+                ForEach(viewModel.filteredPosts) { post in
+                    NavigationLink {
+                        PostDetailView(post: post)
+                    } label: {
+                        RecruitmentPostCard(post: post) {
+                            viewModel.toggleBookmark(for: post.id)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        HomeView()
+    }
+}
