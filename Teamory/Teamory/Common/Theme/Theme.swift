@@ -26,3 +26,27 @@ enum Theme {
         static let button: CGFloat = 14
     }
 }
+
+extension Font {
+    /// S-Core Dream 폰트. 시스템 폰트 굵기를 가장 가까운 SCDream 웨이트로 매핑한다.
+    static func scDream(size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        .custom(weight.scDreamPostScriptName, size: size)
+    }
+}
+
+private extension Font.Weight {
+    var scDreamPostScriptName: String {
+        switch self {
+        case .ultraLight: return "S-CoreDream-1Thin"
+        case .thin: return "S-CoreDream-2ExtraLight"
+        case .light: return "S-CoreDream-3Light"
+        case .regular: return "S-CoreDream-4Regular"
+        case .medium: return "S-CoreDream-5Medium"
+        case .semibold: return "S-CoreDream-6Bold"
+        case .bold: return "S-CoreDream-7ExtraBold"
+        case .heavy: return "S-CoreDream-8Heavy"
+        case .black: return "S-CoreDream-9Black"
+        default: return "S-CoreDream-4Regular"
+        }
+    }
+}

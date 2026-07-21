@@ -52,10 +52,10 @@ struct HomeView: View {
     private var greeting: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("안녕하세요, \(viewModel.userName)님 👋")
-                .font(.system(size: 15))
+                .font(.scDream(size: 15))
                 .foregroundStyle(Theme.Color.textTertiary)
             Text("지금 팀원을 찾고\n계신가요?")
-                .font(.system(size: 26, weight: .bold))
+                .font(.scDream(size: 26, weight: .bold))
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -81,10 +81,10 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text("모집 중인 팀")
-                    .font(.system(size: 18, weight: .bold))
+                    .font(.scDream(size: 18, weight: .bold))
                 Spacer()
                 Text("\(viewModel.filteredPosts.count)개")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.scDream(size: 14, weight: .semibold))
                     .foregroundStyle(Theme.Color.brand)
             }
 

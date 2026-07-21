@@ -11,12 +11,12 @@ struct StatCardView: View {
     var body: some View {
         VStack(spacing: 8) {
             Text(stat.emoji)
-                .font(.system(size: 20))
+                .font(.scDream(size: 20))
             Text(stat.value)
-                .font(.system(size: 19, weight: .bold))
+                .font(.scDream(size: 19, weight: .bold))
                 .foregroundStyle(.primary)
             Text(stat.label)
-                .font(.system(size: 12.5))
+                .font(.scDream(size: 12.5))
                 .foregroundStyle(Theme.Color.textTertiary)
         }
         .frame(maxWidth: .infinity)

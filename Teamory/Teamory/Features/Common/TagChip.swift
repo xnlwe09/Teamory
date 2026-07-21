@@ -16,7 +16,7 @@ struct TagChip: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 13, weight: .medium))
+            .font(.scDream(size: 13, weight: .medium))
             .foregroundStyle(style == .blue ? Theme.Color.brand : Theme.Color.textSecondary)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
@@ -33,7 +33,7 @@ struct CategoryFilterChip: View {
 
     var body: some View {
         Text(title)
-            .font(.system(size: 14, weight: .semibold))
+            .font(.scDream(size: 14, weight: .semibold))
             .foregroundStyle(isSelected ? .white : Theme.Color.textSecondary)
             .padding(.horizontal, 16)
             .padding(.vertical, 9)

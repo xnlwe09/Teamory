@@ -22,7 +22,7 @@ struct RecruitmentPostCard: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top) {
                     Text(post.title)
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.scDream(size: 17, weight: .bold))
                         .foregroundStyle(.primary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
@@ -30,7 +30,7 @@ struct RecruitmentPostCard: View {
                     Spacer(minLength: 8)
 
                     Text(post.dDayText)
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.scDream(size: 13, weight: .semibold))
                         .foregroundStyle(Theme.Color.brand)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -47,7 +47,7 @@ struct RecruitmentPostCard: View {
                     Label(post.region, systemImage: "mappin.circle")
                     Label(post.activityType.rawValue, systemImage: "rectangle.on.rectangle")
                 }
-                .font(.system(size: 12.5))
+                .font(.scDream(size: 12.5))
                 .foregroundStyle(Theme.Color.textTertiary)
             }
             .padding(16)

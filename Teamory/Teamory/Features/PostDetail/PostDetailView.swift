@@ -76,13 +76,13 @@ struct PostDetailView: View {
     private var header: some View {
         HStack(alignment: .top) {
             Text(viewModel.post.title)
-                .font(.system(size: 21, weight: .bold))
+                .font(.scDream(size: 21, weight: .bold))
                 .fixedSize(horizontal: false, vertical: true)
 
             Spacer(minLength: 8)
 
             Text(viewModel.post.dDayText)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.scDream(size: 13, weight: .semibold))
                 .foregroundStyle(Theme.Color.brand)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
@@ -97,22 +97,22 @@ struct PostDetailView: View {
                 .frame(width: 44, height: 44)
                 .overlay(
                     Text(viewModel.post.organizer.initial)
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.scDream(size: 17, weight: .bold))
                         .foregroundStyle(Theme.Color.brand)
                 )
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(viewModel.post.organizer.name)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.scDream(size: 15, weight: .semibold))
                 Text(viewModel.post.organizer.role)
-                    .font(.system(size: 13))
+                    .font(.scDream(size: 13))
                     .foregroundStyle(Theme.Color.textTertiary)
             }
 
             Spacer()
 
             Button("프로필") {}
-                .font(.system(size: 13, weight: .semibold))
+                .font(.scDream(size: 13, weight: .semibold))
                 .foregroundStyle(Theme.Color.brand)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
@@ -126,10 +126,10 @@ struct PostDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("팀원 현황")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.scDream(size: 15, weight: .semibold))
                 Spacer()
                 Text("\(viewModel.post.currentMembers) / \(viewModel.post.maxMembers)명")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.scDream(size: 14, weight: .bold))
                     .foregroundStyle(Theme.Color.brand)
             }
 
@@ -148,10 +148,10 @@ struct PostDetailView: View {
     private func infoBox(title: String, value: String, systemImage: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(title, systemImage: systemImage)
-                .font(.system(size: 12.5))
+                .font(.scDream(size: 12.5))
                 .foregroundStyle(Theme.Color.textTertiary)
             Text(value)
-                .font(.system(size: 15, weight: .bold))
+                .font(.scDream(size: 15, weight: .bold))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
@@ -161,9 +161,9 @@ struct PostDetailView: View {
     private var descriptionSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("모집 소개")
-                .font(.system(size: 17, weight: .bold))
+                .font(.scDream(size: 17, weight: .bold))
             Text(viewModel.post.description)
-                .font(.system(size: 14.5))
+                .font(.scDream(size: 14.5))
                 .foregroundStyle(Theme.Color.textSecondary)
                 .lineSpacing(4)
         }
@@ -172,7 +172,7 @@ struct PostDetailView: View {
     private var positionsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("모집 포지션")
-                .font(.system(size: 17, weight: .bold))
+                .font(.scDream(size: 17, weight: .bold))
             FlowTags(tags: viewModel.post.positions, style: .blue)
         }
     }
@@ -180,7 +180,7 @@ struct PostDetailView: View {
     private var techStackSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("기술 스택")
-                .font(.system(size: 17, weight: .bold))
+                .font(.scDream(size: 17, weight: .bold))
             FlowTags(tags: viewModel.post.techStack, style: .gray)
         }
     }
@@ -190,7 +190,7 @@ struct PostDetailView: View {
             viewModel.primaryActionTapped()
         } label: {
             Text(viewModel.hasApplied ? "지원 취소하기" : "지원하기")
-                .font(.system(size: 16, weight: .bold))
+                .font(.scDream(size: 16, weight: .bold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)

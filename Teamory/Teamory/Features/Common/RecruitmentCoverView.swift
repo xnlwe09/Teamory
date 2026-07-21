@@ -15,7 +15,7 @@ struct RecruitmentCoverView: View {
             .frame(height: height)
             .overlay(alignment: .bottomLeading) {
                 Text(category.rawValue)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.scDream(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
