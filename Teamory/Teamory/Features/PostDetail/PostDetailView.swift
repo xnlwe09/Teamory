@@ -181,6 +181,13 @@ struct PostDetailView: View {
     private var applyButton: some View {
         if viewModel.hasApplied {
             HStack(spacing: 10) {
+                Button {
+                    viewModel.cancelButtonTapped()
+                } label: {
+                    applyButtonLabel(title: "지원 취소하기", background: Theme.Color.textTertiary)
+                }
+                .disabled(viewModel.isSubmitting)
+
                 NavigationLink(value: ApplyRoute(post: viewModel.post, existingApplication: viewModel.application)) {
                     Image(systemName: "pencil")
                         .font(.system(size: 17, weight: .semibold))
@@ -188,13 +195,6 @@ struct PostDetailView: View {
                         .frame(width: 52, height: 52)
                         .background(Theme.Color.brand.opacity(0.1), in: Circle())
                 }
-
-                Button {
-                    viewModel.cancelButtonTapped()
-                } label: {
-                    applyButtonLabel(title: "지원 취소하기", background: Theme.Color.textTertiary)
-                }
-                .disabled(viewModel.isSubmitting)
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
