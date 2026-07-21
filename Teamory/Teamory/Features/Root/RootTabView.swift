@@ -64,7 +64,7 @@ struct RootTabView: View {
             }
         case .my:
             NavigationStack {
-                UnderDevelopmentView(title: "MY")
+                MyPageView()
             }
         }
     }
