@@ -15,7 +15,7 @@ struct HomeStat: Identifiable {
 
 @Observable
 final class HomeViewModel {
-    var userName: String = "박지원"
+    var userName: String = "신주희"
     var selectedCategory: RecruitmentCategory = .all
     private(set) var allPosts: [RecruitmentPost] = []
     private(set) var isLoading = false
@@ -30,7 +30,7 @@ final class HomeViewModel {
         guard selectedCategory != .all else { return allPosts }
         return allPosts.filter { $0.category == selectedCategory }
     }
-
+    
     func loadPosts() async {
         isLoading = true
         defer { isLoading = false }
