@@ -17,10 +17,17 @@ final class CreatePostViewModel {
     var description: String = ""
     var isSubmitting = false
 
+    var customPositions: [String] = []
+    var customTechStack: [String] = []
+    var newPositionText: String = ""
+    var newTechStackText: String = ""
+    var isAddingPosition = false
+    var isAddingTechStack = false
+
     let categoryOptions = RecruitmentCategory.allCases.filter { $0 != .all }
     let positionOptions = ["iOS", "Android", "Backend", "Frontend", "AI", "UI/UX Designer", "PM", "QA", "DevOps"]
     let techStackOptions = ["Swift", "UIKit", "SwiftUI", "React", "Vue", "Next.js", "Node.js", "Python", "Spring", "Flutter", "Firebase", "Docker"]
-    let memberCountRange = Array(1...20)
+    let dropdownMemberRange = Array(1...8)
 
     var canPost: Bool {
         !title.trimmingCharacters(in: .whitespaces).isEmpty
@@ -46,15 +53,41 @@ final class CreatePostViewModel {
         }
     }
 
+    func addCustomPosition() {
+        let trimmed = newPositionText.trimmingCharacters(in: .whitespaces)
+        newPositionText = ""
+        guard !trimmed.isEmpty, !positionOptions.contains(trimmed), !customPositions.contains(trimmed) else { return }
+        customPositions.append(trimmed)
+        selectedPositions.insert(trimmed)
+    }
+
+    func removeCustomPosition(_ position: String) {
+        customPositions.removeAll { $0 == position }
+        selectedPositions.remove(position)
+    }
+
+    func addCustomTechStack() {
+        let trimmed = newTechStackText.trimmingCharacters(in: .whitespaces)
+        newTechStackText = ""
+        guard !trimmed.isEmpty, !techStackOptions.contains(trimmed), !customTechStack.contains(trimmed) else { return }
+        customTechStack.append(trimmed)
+        selectedTechStack.insert(trimmed)
+    }
+
+    func removeCustomTechStack(_ tech: String) {
+        customTechStack.removeAll { $0 == tech }
+        selectedTechStack.remove(tech)
+    }
+
     func setMinMembers(_ value: Int) {
-        minMembers = value
+        minMembers = max(1, value)
         if maxMembers < minMembers {
             maxMembers = minMembers
         }
     }
 
     func setMaxMembers(_ value: Int) {
-        maxMembers = value
+        maxMembers = max(1, value)
         if minMembers > maxMembers {
             minMembers = maxMembers
         }

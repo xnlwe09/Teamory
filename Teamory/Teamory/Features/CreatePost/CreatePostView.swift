@@ -8,6 +8,8 @@ import SwiftUI
 struct CreatePostView: View {
     @State private var viewModel = CreatePostViewModel()
     @Environment(\.dismiss) private var dismiss
+    @State private var isMinCustomInput = false
+    @State private var isMaxCustomInput = false
 
     let onPosted: () -> Void
 
@@ -39,6 +41,16 @@ struct CreatePostView: View {
                     .font(.scDream(size: 15, weight: .semibold))
                     .disabled(!viewModel.canPost || viewModel.isSubmitting)
                 }
+            }
+            .alert("포지션 추가", isPresented: $viewModel.isAddingPosition) {
+                TextField("포지션 이름", text: $viewModel.newPositionText)
+                Button("추가") { viewModel.addCustomPosition() }
+                Button("취소", role: .cancel) { viewModel.newPositionText = "" }
+            }
+            .alert("기술 스택 추가", isPresented: $viewModel.isAddingTechStack) {
+                TextField("기술 스택 이름", text: $viewModel.newTechStackText)
+                Button("추가") { viewModel.addCustomTechStack() }
+                Button("취소", role: .cancel) { viewModel.newTechStackText = "" }
             }
         }
     }
@@ -87,6 +99,16 @@ struct CreatePostView: View {
                         viewModel.togglePosition(position)
                     }
                 }
+
+                ForEach(viewModel.customPositions, id: \.self) { position in
+                    RemovableChip(text: position) {
+                        viewModel.removeCustomPosition(position)
+                    }
+                }
+
+                AddChipButton {
+                    viewModel.isAddingPosition = true
+                }
             }
         }
     }
@@ -105,6 +127,16 @@ struct CreatePostView: View {
                         viewModel.toggleTechStack(tech)
                     }
                 }
+
+                ForEach(viewModel.customTechStack, id: \.self) { tech in
+                    RemovableChip(text: tech) {
+                        viewModel.removeCustomTechStack(tech)
+                    }
+                }
+
+                AddChipButton {
+                    viewModel.isAddingTechStack = true
+                }
             }
         }
     }
@@ -115,40 +147,74 @@ struct CreatePostView: View {
                 .font(.scDream(size: 15, weight: .semibold))
 
             HStack(spacing: 10) {
-                memberCountField(title: "최소", value: viewModel.minMembers) { viewModel.setMinMembers($0) }
-                memberCountField(title: "최대", value: viewModel.maxMembers) { viewModel.setMaxMembers($0) }
+                memberCountField(
+                    title: "최소",
+                    value: Binding(get: { viewModel.minMembers }, set: { viewModel.setMinMembers($0) }),
+                    isCustomInput: $isMinCustomInput
+                )
+                memberCountField(
+                    title: "최대",
+                    value: Binding(get: { viewModel.maxMembers }, set: { viewModel.setMaxMembers($0) }),
+                    isCustomInput: $isMaxCustomInput
+                )
             }
         }
     }
 
-    private func memberCountField(title: String, value: Int, onSelect: @escaping (Int) -> Void) -> some View {
-        Menu {
-            ForEach(viewModel.memberCountRange, id: \.self) { count in
-                Button("\(count)명") {
-                    onSelect(count)
-                }
-            }
-        } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.scDream(size: 12.5))
-                    .foregroundStyle(Theme.Color.textTertiary)
+    private func memberCountField(title: String, value: Binding<Int>, isCustomInput: Binding<Bool>) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.scDream(size: 12.5))
+                .foregroundStyle(Theme.Color.textTertiary)
 
+            if isCustomInput.wrappedValue {
                 HStack {
-                    Text("\(value)명")
+                    TextField("인원", value: value, format: .number)
+                        .font(.scDream(size: 15, weight: .medium))
+                        .keyboardType(.numberPad)
+                    Text("명")
                         .font(.scDream(size: 15, weight: .medium))
                         .foregroundStyle(.primary)
                     Spacer()
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Theme.Color.textTertiary)
+                    Button {
+                        isCustomInput.wrappedValue = false
+                    } label: {
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.Color.textTertiary)
+                    }
                 }
+                .padding(14)
+                .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+            } else {
+                Menu {
+                    ForEach(viewModel.dropdownMemberRange, id: \.self) { count in
+                        Button("\(count)명") {
+                            value.wrappedValue = count
+                        }
+                    }
+                    Divider()
+                    Button("직접 입력") {
+                        isCustomInput.wrappedValue = true
+                    }
+                } label: {
+                    HStack {
+                        Text("\(value.wrappedValue)명")
+                            .font(.scDream(size: 15, weight: .medium))
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.Color.textTertiary)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity)
+                    .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+                }
+                .buttonStyle(.plain)
             }
-            .padding(14)
-            .frame(maxWidth: .infinity)
-            .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
         }
-        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
     }
 
     private var descriptionSection: some View {
