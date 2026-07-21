@@ -13,7 +13,7 @@ final class SearchViewModel {
     private(set) var allPosts: [RecruitmentPost] = []
     private(set) var isLoading = false
 
-    let roles: [String] = ["전체", "iOS", "Android", "Backend", "Frontend"]
+    let roles: [String] = ["전체", "iOS", "Android", "Backend", "Frontend", "Designer"]
 
     var filteredPosts: [RecruitmentPost] {
         allPosts.filter { post in
