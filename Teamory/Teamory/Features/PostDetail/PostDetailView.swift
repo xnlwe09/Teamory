@@ -7,7 +7,6 @@ import SwiftUI
 
 struct PostDetailView: View {
     @State private var viewModel: PostDetailViewModel
-    @Environment(\.dismiss) private var dismiss
 
     init(post: RecruitmentPost) {
         _viewModel = State(initialValue: PostDetailViewModel(post: post))
@@ -32,7 +31,16 @@ struct PostDetailView: View {
         }
         .background(Theme.Color.surface)
         .ignoresSafeArea(edges: .top)
-        .toolbar(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                BookmarkButton(isBookmarked: viewModel.post.isBookmarked) {
+                    viewModel.toggleBookmark()
+                }
+            }
+        }
         .safeAreaInset(edge: .bottom) {
             applyButton
         }
@@ -50,27 +58,6 @@ struct PostDetailView: View {
 
     private var cover: some View {
         RecruitmentCoverView(category: viewModel.post.category, height: 260)
-            .overlay(alignment: .top) {
-                HStack {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.black.opacity(0.7))
-                            .frame(width: 36, height: 36)
-                            .background(.white, in: Circle())
-                    }
-
-                    Spacer()
-
-                    BookmarkButton(isBookmarked: viewModel.post.isBookmarked) {
-                        viewModel.toggleBookmark()
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 56)
-            }
     }
 
     private var header: some View {

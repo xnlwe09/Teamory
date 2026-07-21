@@ -8,9 +8,15 @@ import SwiftUI
 struct RootTabView: View {
     @State private var selection: TabItem = .home
     @State private var showCreatePost = false
+    @State private var homePath = NavigationPath()
 
     @State private var tabBarHeight: CGFloat = 90
     private let bottomInsetScale: CGFloat = 2.0 / 3.0
+
+    /// 탭바는 각 탭의 최상단 화면(push되지 않은 상태)에서만 보인다.
+    private var isTabBarVisible: Bool {
+        selection != .home || homePath.isEmpty
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -18,15 +24,15 @@ struct RootTabView: View {
 
             ZStack(alignment: .bottom) {
                 content
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
-                        Color.clear.frame(height: tabBarHeight)
-                    }
+                    .environment(\.tabBarBottomInset, isTabBarVisible ? tabBarHeight : 0)
 
-                CustomTabBar(selection: $selection, showChatBadge: true, bottomInset: bottomInset) {
-                    showCreatePost = true
-                }
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { newHeight in
-                    tabBarHeight = newHeight
+                if isTabBarVisible {
+                    CustomTabBar(selection: $selection, showChatBadge: true, bottomInset: bottomInset) {
+                        showCreatePost = true
+                    }
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { newHeight in
+                        tabBarHeight = newHeight
+                    }
                 }
             }
             .ignoresSafeArea(.container, edges: .bottom)
@@ -42,7 +48,7 @@ struct RootTabView: View {
     private var content: some View {
         switch selection {
         case .home:
-            NavigationStack {
+            NavigationStack(path: $homePath) {
                 HomeView()
             }
         case .search:
