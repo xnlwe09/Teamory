@@ -33,7 +33,7 @@ struct CategoryFilterChip: View {
 
     var body: some View {
         Text(title)
-            .font(.scDream(size: 14, weight: .semibold))
+            .font(.scDream(size: 14, weight: .medium))
             .foregroundStyle(isSelected ? .white : Theme.Color.textSecondary)
             .padding(.horizontal, 16)
             .padding(.vertical, 9)

@@ -55,7 +55,7 @@ struct HomeView: View {
                 .font(.scDream(size: 15))
                 .foregroundStyle(Theme.Color.textTertiary)
             Text("지금 팀원을 찾고\n계신가요?")
-                .font(.scDream(size: 26, weight: .bold))
+                .font(.scDream(size: 26, weight: .semibold))
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -81,10 +81,10 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Text("모집 중인 팀")
-                    .font(.scDream(size: 18, weight: .bold))
+                    .font(.scDream(size: 18, weight: .semibold))
                 Spacer()
                 Text("\(viewModel.filteredPosts.count)개")
-                    .font(.scDream(size: 14, weight: .semibold))
+                    .font(.scDream(size: 14, weight: .medium))
                     .foregroundStyle(Theme.Color.brand)
             }
 

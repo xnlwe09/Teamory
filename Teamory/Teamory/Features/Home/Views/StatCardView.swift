@@ -13,7 +13,7 @@ struct StatCardView: View {
             Text(stat.emoji)
                 .font(.scDream(size: 20))
             Text(stat.value)
-                .font(.scDream(size: 19, weight: .bold))
+                .font(.scDream(size: 19, weight: .semibold))
                 .foregroundStyle(.primary)
             Text(stat.label)
                 .font(.scDream(size: 12.5))
