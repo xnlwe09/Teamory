@@ -6,6 +6,14 @@
 import Foundation
 import Observation
 
+enum AgeRangeMode: String, CaseIterable, Identifiable {
+    case minOnly = "이상"
+    case maxOnly = "이하"
+    case noLimit = "제한없음"
+
+    var id: String { rawValue }
+}
+
 @Observable
 final class CreatePostViewModel {
     var title: String = ""
@@ -16,6 +24,14 @@ final class CreatePostViewModel {
     var maxMembers: Int = 2
     var description: String = ""
     var isSubmitting = false
+
+    var ageRangeMode: AgeRangeMode = .noLimit
+    var ageValue: Int = 20
+    var deadlineDate: Date = Calendar.current.date(byAdding: .day, value: 7, to: Date()) ?? Date()
+    var activityType: ActivityType = .offline
+    var region: String = ""
+
+    let ageOptions = Array(14...60)
 
     var customPositions: [String] = []
     var customTechStack: [String] = []

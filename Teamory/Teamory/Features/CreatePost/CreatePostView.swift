@@ -24,6 +24,10 @@ struct CreatePostView: View {
                     positionSection
                     techStackSection
                     teamSizeSection
+                    ageRangeSection
+                    deadlineSection
+                    activityTypeSection
+                    regionSection
                     descriptionSection
                 }
                 .padding(20)
@@ -225,6 +229,101 @@ struct CreatePostView: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var ageRangeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("지원 가능 나이")
+                .font(.scDream(size: 15, weight: .semibold))
+
+            Picker("나이 제한", selection: $viewModel.ageRangeMode) {
+                ForEach(AgeRangeMode.allCases) { mode in
+                    Text(mode.rawValue).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+
+            if viewModel.ageRangeMode != .noLimit {
+                Menu {
+                    ForEach(viewModel.ageOptions, id: \.self) { age in
+                        Button("\(age)세") {
+                            viewModel.ageValue = age
+                        }
+                    }
+                } label: {
+                    HStack {
+                        Text(ageRangeSummaryText)
+                            .font(.scDream(size: 15, weight: .medium))
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.Color.textTertiary)
+                    }
+                    .padding(14)
+                    .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var ageRangeSummaryText: String {
+        switch viewModel.ageRangeMode {
+        case .minOnly: return "\(viewModel.ageValue)세 이상"
+        case .maxOnly: return "\(viewModel.ageValue)세 이하"
+        case .noLimit: return "제한없음"
+        }
+    }
+
+    private var deadlineSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("모집 마감일")
+                .font(.scDream(size: 15, weight: .semibold))
+
+            DatePicker(
+                "모집 마감일",
+                selection: $viewModel.deadlineDate,
+                in: Date()...,
+                displayedComponents: .date
+            )
+            .labelsHidden()
+            .datePickerStyle(.compact)
+            .environment(\.locale, Locale(identifier: "ko_KR"))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    private var activityTypeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("활동 방식")
+                .font(.scDream(size: 15, weight: .semibold))
+
+            FlowLayout(spacing: 8) {
+                ForEach(ActivityType.allCases, id: \.self) { type in
+                    SelectableChip(
+                        text: type.rawValue,
+                        isSelected: viewModel.activityType == type
+                    ) {
+                        viewModel.activityType = type
+                    }
+                }
+            }
+        }
+    }
+
+    private var regionSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("지역 (선택)")
+                .font(.scDream(size: 15, weight: .semibold))
+
+            TextField("예: 서울", text: $viewModel.region)
+                .font(.scDream(size: 14.5))
+                .padding(14)
+                .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+        }
     }
 
     private var descriptionSection: some View {
