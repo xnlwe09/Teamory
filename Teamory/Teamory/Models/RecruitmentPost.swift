@@ -24,10 +24,17 @@ enum ActivityType: String, CaseIterable, Hashable {
 }
 
 struct Organizer: Identifiable, Hashable {
-    let id: UUID = UUID()
+    let id: UUID
     let name: String
     let role: String
     let initial: String
+
+    init(id: UUID = UUID(), name: String, role: String, initial: String) {
+        self.id = id
+        self.name = name
+        self.role = role
+        self.initial = initial
+    }
 }
 
 struct RecruitmentPost: Identifiable, Hashable {
