@@ -218,7 +218,7 @@ struct EditProfileView: View {
                 Text("GitHub URL (선택)")
                     .font(.scDream(size: 15, weight: .semibold))
 
-                TextField("https://github.com/username", text: $viewModel.githubURL)
+                TextField("", text: $viewModel.githubURL, prompt: Text("https://github.com/username").foregroundStyle(Theme.Color.textTertiary))
                     .font(.scDream(size: 14.5))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
