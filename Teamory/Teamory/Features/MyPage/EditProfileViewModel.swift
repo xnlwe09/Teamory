@@ -22,7 +22,6 @@ final class EditProfileViewModel {
     var newTechStackText: String = ""
     var isAddingRole = false
     var isAddingTechStack = false
-    var isSubmitting = false
     var showAvatarNotice = false
 
     let roleOptions = PositionCatalog.options
@@ -97,12 +96,5 @@ final class EditProfileViewModel {
         profile.portfolioURL = portfolioURL
         profile.roles = roleOptions.filter { selectedRoles.contains($0) } + customRoles
         profile.techStack = techStackOptions.filter { selectedTechStack.contains($0) } + customTechStack
-    }
-
-    func save() async {
-        isSubmitting = true
-        defer { isSubmitting = false }
-        // TODO: Supabase 연동 후 실제 프로필 저장 API 호출로 교체
-        try? await Task.sleep(for: .milliseconds(300))
     }
 }

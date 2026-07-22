@@ -30,13 +30,13 @@ struct EditProfileView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("완료") {
                     Task {
-                        await viewModel.save()
                         viewModel.apply(to: &profileStore.profile)
+                        await profileStore.save()
                         dismiss()
                     }
                 }
                 .font(.scDream(size: 15, weight: .semibold))
-                .disabled(!viewModel.canSave || viewModel.isSubmitting)
+                .disabled(!viewModel.canSave || profileStore.isLoading)
             }
         }
         .alert("프로필 이미지", isPresented: $viewModel.showAvatarNotice) {

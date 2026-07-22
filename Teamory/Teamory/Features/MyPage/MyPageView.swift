@@ -53,6 +53,9 @@ struct MyPageView: View {
             }
             Button("취소", role: .cancel) {}
         }
+        .task {
+            await profileStore.load()
+        }
     }
 
     private var logoutButton: some View {
