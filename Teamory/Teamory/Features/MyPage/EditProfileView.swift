@@ -218,26 +218,14 @@ struct EditProfileView: View {
                 Text("GitHub URL (선택)")
                     .font(.scDream(size: 15, weight: .semibold))
 
-                TextField("", text: $viewModel.githubURL, prompt: Text("https://github.com/username").foregroundStyle(Theme.Color.textTertiary))
-                    .font(.scDream(size: 14.5))
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                    .padding(14)
-                    .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+                PlainTextField(placeholder: "https://github.com/username", text: $viewModel.githubURL, keyboardType: .URL)
             }
 
             VStack(alignment: .leading, spacing: 12) {
                 Text("포트폴리오 URL (선택)")
                     .font(.scDream(size: 15, weight: .semibold))
 
-                TextField("", text: $viewModel.portfolioURL, prompt: Text("https://...").foregroundStyle(Theme.Color.textTertiary))
-                    .font(.scDream(size: 14.5))
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                    .padding(14)
-                    .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+                PlainTextField(placeholder: "https://...", text: $viewModel.portfolioURL, keyboardType: .URL)
             }
         }
     }
