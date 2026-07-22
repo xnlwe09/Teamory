@@ -33,8 +33,8 @@ final class CreatePostViewModel {
     var isAddingTechStack = false
 
     let categoryOptions = RecruitmentCategory.allCases.filter { $0 != .all }
-    let positionOptions = ["iOS", "Android", "Frontend", "Backend", "Full-Stack", "AI/ML", "Data", "UI/UX Designer", "PM", "QA", "DevOps"]
-    let techStackOptions = ["Swift", "Kotlin", "Java", "JavaScript", "TypeScript", "React", "Vue.js", "Next.js", "Node.js", "Python", "Django", "Spring", "Flutter", "Firebase", "AWS", "Docker", "MySQL", "Figma"]
+    let positionOptions = PositionCatalog.options
+    let techStackOptions = TechStackCatalog.options
     let dropdownMemberRange = Array(1...8)
 
     var canPost: Bool {
