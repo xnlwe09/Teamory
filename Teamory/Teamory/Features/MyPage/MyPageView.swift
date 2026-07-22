@@ -26,9 +26,7 @@ struct MyPageView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink {
-                    UnderDevelopmentView(title: "설정")
-                } label: {
+                NavigationLink(value: MyPageRoute.settings) {
                     Image(systemName: "gearshape")
                         .foregroundStyle(Theme.Color.brand)
                 }
@@ -36,6 +34,15 @@ struct MyPageView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Color.clear.frame(height: tabBarBottomInset)
+        }
+        .navigationDestination(for: MyPageRoute.self) { route in
+            switch route {
+            case .editProfile: EditProfileView()
+            case .myPosts: MyPostsView()
+            case .applications: ApplicationsView()
+            case .bookmarks: BookmarksView()
+            case .settings: UnderDevelopmentView(title: "설정")
+            }
         }
         .alert(
             "로그아웃 하시겠어요?",
@@ -93,9 +100,7 @@ struct MyPageView: View {
                 }
             }
 
-            NavigationLink {
-                EditProfileView()
-            } label: {
+            NavigationLink(value: MyPageRoute.editProfile) {
                 Text("프로필 수정")
                     .font(.scDream(size: 15, weight: .medium))
                     .foregroundStyle(.primary)
@@ -113,27 +118,21 @@ struct MyPageView: View {
 
     private func statRow(_ profile: UserProfile) -> some View {
         HStack(spacing: 0) {
-            NavigationLink {
-                MyPostsView()
-            } label: {
+            NavigationLink(value: MyPageRoute.myPosts) {
                 statItem(value: profile.postCount, label: "내 모집글")
             }
             .buttonStyle(.plain)
 
             Divider().frame(height: 44)
 
-            NavigationLink {
-                ApplicationsView()
-            } label: {
+            NavigationLink(value: MyPageRoute.applications) {
                 statItem(value: applicationStore.applications.count, label: "지원 현황")
             }
             .buttonStyle(.plain)
 
             Divider().frame(height: 44)
 
-            NavigationLink {
-                BookmarksView()
-            } label: {
+            NavigationLink(value: MyPageRoute.bookmarks) {
                 statItem(value: bookmarkStore.bookmarkedIDs.count, label: "북마크")
             }
             .buttonStyle(.plain)

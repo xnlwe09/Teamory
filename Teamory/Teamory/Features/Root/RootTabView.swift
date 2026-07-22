@@ -10,6 +10,7 @@ struct RootTabView: View {
     @State private var showCreatePost = false
     @State private var homePath = NavigationPath()
     @State private var searchPath = NavigationPath()
+    @State private var myPath = NavigationPath()
 
     @State private var tabBarHeight: CGFloat = 90
     private let bottomInsetScale: CGFloat = 2.0 / 3.0
@@ -19,7 +20,8 @@ struct RootTabView: View {
         switch selection {
         case .home: return homePath.isEmpty
         case .search: return searchPath.isEmpty
-        case .chat, .my: return true
+        case .my: return myPath.isEmpty
+        case .chat: return true
         }
     }
 
@@ -63,7 +65,7 @@ struct RootTabView: View {
                 UnderDevelopmentView(title: "채팅")
             }
         case .my:
-            NavigationStack {
+            NavigationStack(path: $myPath) {
                 MyPageView()
             }
         }
