@@ -43,7 +43,6 @@ struct RecruitmentPostCard: View {
                 Divider()
 
                 HStack(spacing: 14) {
-                    Label("\(post.currentMembers)/\(post.maxMembers)명", systemImage: "person.2")
                     Label(post.region, systemImage: "mappin.circle")
                     Label(post.activityType.rawValue, systemImage: "rectangle.on.rectangle")
                 }
