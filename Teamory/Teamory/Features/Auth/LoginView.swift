@@ -7,6 +7,7 @@ import SwiftUI
 
 struct LoginView: View {
     @State private var viewModel = LoginViewModel()
+    @Environment(AppSession.self) private var session
 
     let onAuthenticated: () -> Void
 
@@ -55,6 +56,7 @@ struct LoginView: View {
         Button {
             Task {
                 if await viewModel.login() {
+                    await session.refreshUserID()
                     onAuthenticated()
                 }
             }
@@ -91,4 +93,5 @@ struct LoginView: View {
     NavigationStack {
         LoginView {}
     }
+    .environment(AppSession())
 }

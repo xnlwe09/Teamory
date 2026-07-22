@@ -74,6 +74,7 @@ struct SignUpView: View {
         Button {
             Task {
                 if await viewModel.signUp() {
+                    await session.refreshUserID()
                     session.isNewUser = true
                     onAuthenticated()
                 }
