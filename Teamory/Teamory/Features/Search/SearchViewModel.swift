@@ -29,11 +29,6 @@ final class SearchViewModel {
         allPosts = MockPostRepository.posts
     }
 
-    func toggleBookmark(for postID: RecruitmentPost.ID) {
-        guard let index = allPosts.firstIndex(where: { $0.id == postID }) else { return }
-        allPosts[index].isBookmarked.toggle()
-    }
-
     private func matchesRole(_ post: RecruitmentPost) -> Bool {
         guard selectedRole != "전체" else { return true }
         return post.positions.contains { $0.localizedCaseInsensitiveContains(selectedRole) }

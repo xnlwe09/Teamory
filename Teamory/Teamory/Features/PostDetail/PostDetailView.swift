@@ -7,6 +7,8 @@ import SwiftUI
 
 struct PostDetailView: View {
     @State private var viewModel: PostDetailViewModel
+    @Environment(BookmarkStore.self) private var bookmarkStore
+    @Environment(ApplicationStore.self) private var applicationStore
 
     init(post: RecruitmentPost) {
         _viewModel = State(initialValue: PostDetailViewModel(post: post))
@@ -35,8 +37,8 @@ struct PostDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                BookmarkButton(isBookmarked: viewModel.post.isBookmarked) {
-                    viewModel.toggleBookmark()
+                BookmarkButton(isBookmarked: bookmarkStore.isBookmarked(viewModel.post.id)) {
+                    bookmarkStore.toggle(viewModel.post.id)
                 }
             }
         }
@@ -45,7 +47,7 @@ struct PostDetailView: View {
         }
         .navigationDestination(for: ApplyRoute.self) { route in
             ApplyView(post: route.post, existingApplication: route.existingApplication) { draft in
-                viewModel.didSubmitApplication(draft)
+                applicationStore.submit(post: route.post, draft: draft)
             }
         }
         .confirmationDialog(
@@ -54,7 +56,7 @@ struct PostDetailView: View {
             titleVisibility: .visible
         ) {
             Button("지원 취소", role: .destructive) {
-                viewModel.confirmCancelApplication()
+                viewModel.confirmCancelApplication(applicationStore: applicationStore)
             }
             Button("닫기", role: .cancel) {}
         }
@@ -162,7 +164,7 @@ struct PostDetailView: View {
 
     @ViewBuilder
     private var applyButton: some View {
-        if viewModel.hasApplied {
+        if applicationStore.isApplied(to: viewModel.post.id) {
             HStack(spacing: 10) {
                 Button {
                     viewModel.cancelButtonTapped()
@@ -171,7 +173,7 @@ struct PostDetailView: View {
                 }
                 .disabled(viewModel.isSubmitting)
 
-                NavigationLink(value: ApplyRoute(post: viewModel.post, existingApplication: viewModel.application)) {
+                NavigationLink(value: ApplyRoute(post: viewModel.post, existingApplication: applicationStore.application(for: viewModel.post.id)?.draft)) {
                     Image(systemName: "pencil")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Theme.Color.brand)
@@ -206,4 +208,6 @@ struct PostDetailView: View {
     NavigationStack {
         PostDetailView(post: MockPostRepository.posts[0])
     }
+    .environment(BookmarkStore())
+    .environment(ApplicationStore())
 }

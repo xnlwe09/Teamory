@@ -7,6 +7,7 @@ import SwiftUI
 
 struct RecruitmentPostCard: View {
     let post: RecruitmentPost
+    let isBookmarked: Bool
     let onToggleBookmark: () -> Void
 
     private let maxVisibleStack = 3
@@ -15,7 +16,7 @@ struct RecruitmentPostCard: View {
         VStack(alignment: .leading, spacing: 0) {
             RecruitmentCoverView(category: post.category)
                 .overlay(alignment: .topTrailing) {
-                    BookmarkButton(isBookmarked: post.isBookmarked, action: onToggleBookmark)
+                    BookmarkButton(isBookmarked: isBookmarked, action: onToggleBookmark)
                         .padding(12)
                 }
 

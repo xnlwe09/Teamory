@@ -38,9 +38,4 @@ final class HomeViewModel {
         try? await Task.sleep(for: .milliseconds(200))
         allPosts = MockPostRepository.posts
     }
-
-    func toggleBookmark(for postID: RecruitmentPost.ID) {
-        guard let index = allPosts.firstIndex(where: { $0.id == postID }) else { return }
-        allPosts[index].isBookmarked.toggle()
-    }
 }

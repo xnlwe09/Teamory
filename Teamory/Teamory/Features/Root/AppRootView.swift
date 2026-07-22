@@ -7,6 +7,8 @@ import SwiftUI
 
 struct AppRootView: View {
     @State private var session = AppSession()
+    @State private var bookmarkStore = BookmarkStore()
+    @State private var applicationStore = ApplicationStore()
 
     var body: some View {
         Group {
@@ -21,6 +23,8 @@ struct AppRootView: View {
             }
         }
         .environment(session)
+        .environment(bookmarkStore)
+        .environment(applicationStore)
     }
 }
 

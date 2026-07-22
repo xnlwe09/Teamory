@@ -8,6 +8,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
+    @Environment(BookmarkStore.self) private var bookmarkStore
 
     var body: some View {
         ScrollView {
@@ -98,8 +99,8 @@ struct HomeView: View {
             LazyVStack(spacing: 16) {
                 ForEach(viewModel.filteredPosts) { post in
                     NavigationLink(value: post) {
-                        RecruitmentPostCard(post: post) {
-                            viewModel.toggleBookmark(for: post.id)
+                        RecruitmentPostCard(post: post, isBookmarked: bookmarkStore.isBookmarked(post.id)) {
+                            bookmarkStore.toggle(post.id)
                         }
                     }
                     .buttonStyle(.plain)
@@ -113,4 +114,5 @@ struct HomeView: View {
     NavigationStack {
         HomeView()
     }
+    .environment(BookmarkStore())
 }

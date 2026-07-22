@@ -8,6 +8,7 @@ import SwiftUI
 struct SearchView: View {
     @State private var viewModel = SearchViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
+    @Environment(BookmarkStore.self) private var bookmarkStore
 
     var body: some View {
         ScrollView {
@@ -78,8 +79,8 @@ struct SearchView: View {
             LazyVStack(spacing: 16) {
                 ForEach(viewModel.filteredPosts) { post in
                     NavigationLink(value: post) {
-                        RecruitmentPostCard(post: post) {
-                            viewModel.toggleBookmark(for: post.id)
+                        RecruitmentPostCard(post: post, isBookmarked: bookmarkStore.isBookmarked(post.id)) {
+                            bookmarkStore.toggle(post.id)
                         }
                     }
                     .buttonStyle(.plain)
@@ -93,4 +94,5 @@ struct SearchView: View {
     NavigationStack {
         SearchView()
     }
+    .environment(BookmarkStore())
 }

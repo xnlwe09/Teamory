@@ -43,7 +43,6 @@ struct RecruitmentPost: Identifiable, Hashable {
     let description: String
     let positions: [String]
     let techStack: [String]
-    var isBookmarked: Bool = false
 
     var dDayText: String { "D-\(deadlineInDays)" }
 }
