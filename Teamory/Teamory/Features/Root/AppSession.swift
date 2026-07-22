@@ -12,6 +12,7 @@ import Supabase
 @Observable
 final class AppSession {
     var isAuthenticated = false
+    var isNewUser = false
     private(set) var isRestoringSession = true
 
     /// 앱 시작 시 이미 로그인된 세션이 있는지 확인한다.

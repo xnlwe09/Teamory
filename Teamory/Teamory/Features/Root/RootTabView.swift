@@ -6,8 +6,11 @@
 import SwiftUI
 
 struct RootTabView: View {
+    @Environment(AppSession.self) private var session
     @State private var selection: TabItem = .home
     @State private var showCreatePost = false
+    @State private var showWelcome = false
+    @State private var showEditProfileFromWelcome = false
     @State private var homePath = NavigationPath()
     @State private var searchPath = NavigationPath()
     @State private var myPath = NavigationPath()
@@ -49,6 +52,23 @@ struct RootTabView: View {
                 CreatePostView {}
             }
         }
+        .sheet(isPresented: $showWelcome) {
+            WelcomeIntroView {
+                showWelcome = false
+                showEditProfileFromWelcome = true
+            }
+        }
+        .sheet(isPresented: $showEditProfileFromWelcome) {
+            NavigationStack {
+                EditProfileView()
+            }
+        }
+        .task {
+            if session.isNewUser {
+                session.isNewUser = false
+                showWelcome = true
+            }
+        }
     }
 
     @ViewBuilder
@@ -76,4 +96,9 @@ struct RootTabView: View {
 
 #Preview {
     RootTabView()
+        .environment(AppSession())
+        .environment(BookmarkStore())
+        .environment(ApplicationStore())
+        .environment(ProfileStore())
+        .environment(PostStore())
 }
