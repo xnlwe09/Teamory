@@ -15,7 +15,6 @@ struct HomeStat: Identifiable {
 
 @Observable
 final class HomeViewModel {
-    var userName: String = "신주희"
     var selectedCategory: RecruitmentCategory = .all
 
     let stats: [HomeStat] = [

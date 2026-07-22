@@ -10,6 +10,7 @@ struct HomeView: View {
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
     @Environment(BookmarkStore.self) private var bookmarkStore
     @Environment(PostStore.self) private var postStore
+    @Environment(ProfileStore.self) private var profileStore
 
     var body: some View {
         ScrollView {
@@ -41,6 +42,7 @@ struct HomeView: View {
             PostDetailView(post: post)
         }
         .task {
+            await profileStore.load()
             await postStore.load()
             await bookmarkStore.load()
         }
@@ -61,7 +63,7 @@ struct HomeView: View {
 
     private var greeting: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("안녕하세요, \(viewModel.userName)님 👋")
+            Text("안녕하세요, \(profileStore.profile.name)님 👋")
                 .font(.scDream(size: 15))
                 .foregroundStyle(Theme.Color.textTertiary)
             Text("지금 팀원을 찾고\n계신가요?")
@@ -118,4 +120,5 @@ struct HomeView: View {
     }
     .environment(BookmarkStore())
     .environment(PostStore())
+    .environment(ProfileStore())
 }
