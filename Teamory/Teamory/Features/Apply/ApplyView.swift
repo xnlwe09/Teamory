@@ -137,13 +137,7 @@ struct ApplyView: View {
             Text("포트폴리오 / GitHub (선택)")
                 .font(.scDream(size: 15, weight: .semibold))
 
-            TextField("https://github.com/username", text: $viewModel.portfolioURL)
-                .font(.scDream(size: 14.5))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.URL)
-                .padding(14)
-                .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+            PlainTextField(placeholder: "https://github.com/username", text: $viewModel.portfolioURL, keyboardType: .URL)
         }
     }
 
