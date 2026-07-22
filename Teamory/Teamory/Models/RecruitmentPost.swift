@@ -17,9 +17,9 @@ enum RecruitmentCategory: String, CaseIterable, Identifiable, Hashable {
     var id: String { rawValue }
 }
 
-enum ActivityType: String, Hashable {
-    case offline = "대면"
-    case online = "비대면"
+enum ActivityType: String, CaseIterable, Hashable {
+    case offline = "오프라인"
+    case online = "온라인"
     case hybrid = "혼합"
 }
 
