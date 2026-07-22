@@ -28,7 +28,8 @@ final class LoginViewModel {
             try await SupabaseManager.client.auth.signIn(email: email, password: password)
             return true
         } catch {
-            errorMessage = "이메일 또는 비밀번호가 올바르지 않아요."
+            print("❌ 로그인 실패:", error)
+            errorMessage = "이메일 또는 비밀번호가 올바르지 않아요. (\(error.localizedDescription))"
             return false
         }
     }

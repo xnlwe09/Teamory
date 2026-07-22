@@ -45,7 +45,8 @@ final class SignUpViewModel {
                 .execute()
             return true
         } catch {
-            errorMessage = "회원가입에 실패했어요. 다시 시도해주세요."
+            print("❌ 회원가입 실패:", error)
+            errorMessage = "회원가입에 실패했어요. (\(error.localizedDescription))"
             return false
         }
     }
