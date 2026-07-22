@@ -7,10 +7,10 @@ import SwiftUI
 
 struct BookmarksView: View {
     @Environment(BookmarkStore.self) private var bookmarkStore
-    @State private var allPosts: [RecruitmentPost] = []
+    @Environment(PostStore.self) private var postStore
 
     private var bookmarkedPosts: [RecruitmentPost] {
-        allPosts.filter { bookmarkStore.isBookmarked($0.id) }
+        postStore.posts.filter { bookmarkStore.isBookmarked($0.id) }
     }
 
     var body: some View {
@@ -38,9 +38,6 @@ struct BookmarksView: View {
                 EmptyStateView(message: "북마크한 모집글이 없어요")
             }
         }
-        .task {
-            allPosts = MockPostRepository.posts
-        }
     }
 }
 
@@ -49,4 +46,5 @@ struct BookmarksView: View {
         BookmarksView()
     }
     .environment(BookmarkStore())
+    .environment(PostStore())
 }

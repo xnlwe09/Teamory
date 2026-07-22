@@ -10,6 +10,7 @@ struct AppRootView: View {
     @State private var bookmarkStore = BookmarkStore()
     @State private var applicationStore = ApplicationStore()
     @State private var profileStore = ProfileStore()
+    @State private var postStore = PostStore()
 
     var body: some View {
         Group {
@@ -27,6 +28,7 @@ struct AppRootView: View {
         .environment(bookmarkStore)
         .environment(applicationStore)
         .environment(profileStore)
+        .environment(postStore)
     }
 }
 

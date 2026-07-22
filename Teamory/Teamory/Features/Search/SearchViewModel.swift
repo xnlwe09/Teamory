@@ -10,23 +10,13 @@ import Observation
 final class SearchViewModel {
     var searchText: String = ""
     var selectedRole: String = "전체"
-    private(set) var allPosts: [RecruitmentPost] = []
-    private(set) var isLoading = false
 
     let roles: [String] = ["전체", "iOS", "Android", "Backend", "Frontend", "Designer"]
 
-    var filteredPosts: [RecruitmentPost] {
-        allPosts.filter { post in
+    func filteredPosts(from posts: [RecruitmentPost]) -> [RecruitmentPost] {
+        posts.filter { post in
             matchesRole(post) && matchesSearchText(post)
         }
-    }
-
-    func loadPosts() async {
-        isLoading = true
-        defer { isLoading = false }
-        // TODO: Supabase 연동 후 실제 검색 API 호출로 교체
-        try? await Task.sleep(for: .milliseconds(200))
-        allPosts = MockPostRepository.posts
     }
 
     private func matchesRole(_ post: RecruitmentPost) -> Bool {

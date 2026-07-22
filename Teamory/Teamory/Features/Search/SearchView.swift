@@ -9,6 +9,7 @@ struct SearchView: View {
     @State private var viewModel = SearchViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
     @Environment(BookmarkStore.self) private var bookmarkStore
+    @Environment(PostStore.self) private var postStore
 
     var body: some View {
         ScrollView {
@@ -29,9 +30,6 @@ struct SearchView: View {
         }
         .navigationDestination(for: RecruitmentPost.self) { post in
             PostDetailView(post: post)
-        }
-        .task {
-            await viewModel.loadPosts()
         }
     }
 
@@ -71,13 +69,13 @@ struct SearchView: View {
                 Text("검색 결과")
                     .font(.scDream(size: 14, weight: .medium))
                     .foregroundStyle(Theme.Color.textSecondary)
-                Text("\(viewModel.filteredPosts.count)개")
+                Text("\(viewModel.filteredPosts(from: postStore.posts).count)개")
                     .font(.scDream(size: 14, weight: .semibold))
                     .foregroundStyle(Theme.Color.brand)
             }
 
             LazyVStack(spacing: 16) {
-                ForEach(viewModel.filteredPosts) { post in
+                ForEach(viewModel.filteredPosts(from: postStore.posts)) { post in
                     NavigationLink(value: post) {
                         RecruitmentPostCard(post: post, isBookmarked: bookmarkStore.isBookmarked(post.id)) {
                             bookmarkStore.toggle(post.id)
@@ -95,4 +93,5 @@ struct SearchView: View {
         SearchView()
     }
     .environment(BookmarkStore())
+    .environment(PostStore())
 }

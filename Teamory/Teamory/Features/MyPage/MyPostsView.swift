@@ -5,14 +5,14 @@
 
 import SwiftUI
 
-/// 내가 작성한 모집글 목록. 실제 작성자 구분 데이터가 없어 임시로 전체 목업 게시글을 보여준다.
+/// 내가 작성한 모집글 목록. 실제 작성자 구분 데이터가 없어 임시로 전체 게시글을 보여준다.
 struct MyPostsView: View {
-    @State private var posts: [RecruitmentPost] = []
+    @Environment(PostStore.self) private var postStore
 
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 16) {
-                ForEach(posts) { post in
+                ForEach(postStore.posts) { post in
                     NavigationLink(value: post) {
                         RecruitmentPostCard(post: post, showBookmark: false)
                     }
@@ -28,13 +28,9 @@ struct MyPostsView: View {
             PostDetailView(post: post, isOwnedByMe: true)
         }
         .overlay {
-            if posts.isEmpty {
+            if postStore.posts.isEmpty {
                 EmptyStateView(message: "작성한 모집글이 없어요")
             }
-        }
-        .task {
-            // TODO: Supabase 연동 후 로그인한 사용자가 작성한 모집글만 조회하도록 교체
-            posts = MockPostRepository.posts
         }
     }
 }
@@ -43,6 +39,7 @@ struct MyPostsView: View {
     NavigationStack {
         MyPostsView()
     }
+    .environment(PostStore())
     .environment(BookmarkStore())
     .environment(ApplicationStore())
 }

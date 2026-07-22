@@ -9,6 +9,7 @@ struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
     @Environment(BookmarkStore.self) private var bookmarkStore
+    @Environment(PostStore.self) private var postStore
 
     var body: some View {
         ScrollView {
@@ -38,9 +39,6 @@ struct HomeView: View {
         }
         .navigationDestination(for: RecruitmentPost.self) { post in
             PostDetailView(post: post)
-        }
-        .task {
-            await viewModel.loadPosts()
         }
     }
 
@@ -91,13 +89,13 @@ struct HomeView: View {
                 Text("모집 중인 팀")
                     .font(.scDream(size: 18, weight: .semibold))
                 Spacer()
-                Text("\(viewModel.filteredPosts.count)개")
+                Text("\(viewModel.filteredPosts(from: postStore.posts).count)개")
                     .font(.scDream(size: 14, weight: .medium))
                     .foregroundStyle(Theme.Color.brand)
             }
 
             LazyVStack(spacing: 16) {
-                ForEach(viewModel.filteredPosts) { post in
+                ForEach(viewModel.filteredPosts(from: postStore.posts)) { post in
                     NavigationLink(value: post) {
                         RecruitmentPostCard(post: post, isBookmarked: bookmarkStore.isBookmarked(post.id)) {
                             bookmarkStore.toggle(post.id)
@@ -115,4 +113,5 @@ struct HomeView: View {
         HomeView()
     }
     .environment(BookmarkStore())
+    .environment(PostStore())
 }
