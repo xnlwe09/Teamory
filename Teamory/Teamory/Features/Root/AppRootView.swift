@@ -6,18 +6,21 @@
 import SwiftUI
 
 struct AppRootView: View {
-    @State private var isAuthenticated = false
+    @State private var session = AppSession()
 
     var body: some View {
-        if isAuthenticated {
-            RootTabView()
-        } else {
-            NavigationStack {
-                LoginView {
-                    isAuthenticated = true
+        Group {
+            if session.isAuthenticated {
+                RootTabView()
+            } else {
+                NavigationStack {
+                    LoginView {
+                        session.isAuthenticated = true
+                    }
                 }
             }
         }
+        .environment(session)
     }
 }
 
