@@ -9,9 +9,11 @@ struct PostDetailView: View {
     @State private var viewModel: PostDetailViewModel
     @Environment(BookmarkStore.self) private var bookmarkStore
     @Environment(ApplicationStore.self) private var applicationStore
+    let isOwnedByMe: Bool
 
-    init(post: RecruitmentPost) {
+    init(post: RecruitmentPost, isOwnedByMe: Bool = false) {
         _viewModel = State(initialValue: PostDetailViewModel(post: post))
+        self.isOwnedByMe = isOwnedByMe
     }
 
     var body: some View {
@@ -37,17 +39,38 @@ struct PostDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                BookmarkButton(isBookmarked: bookmarkStore.isBookmarked(viewModel.post.id)) {
-                    bookmarkStore.toggle(viewModel.post.id)
+                if isOwnedByMe {
+                    NavigationLink(value: PostManageRoute.edit(viewModel.post)) {
+                        Image(systemName: "pencil")
+                            .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(.black.opacity(0.25), in: Circle())
+                    }
+                } else {
+                    BookmarkButton(isBookmarked: bookmarkStore.isBookmarked(viewModel.post.id)) {
+                        bookmarkStore.toggle(viewModel.post.id)
+                    }
                 }
             }
         }
         .safeAreaInset(edge: .bottom) {
-            applyButton
+            if isOwnedByMe {
+                ownerActionButtons
+            } else {
+                applyButton
+            }
         }
         .navigationDestination(for: ApplyRoute.self) { route in
             ApplyView(post: route.post, existingApplication: route.existingApplication) { draft in
                 applicationStore.submit(post: route.post, draft: draft)
+            }
+        }
+        .navigationDestination(for: PostManageRoute.self) { route in
+            switch route {
+            case .edit:
+                UnderDevelopmentView(title: "모집글 수정")
+            case .applicants(let post):
+                ApplicantsView(post: post)
             }
         }
         .alert(
@@ -56,6 +79,15 @@ struct PostDetailView: View {
         ) {
             Button("지원 취소", role: .destructive) {
                 viewModel.confirmCancelApplication(applicationStore: applicationStore)
+            }
+            Button("닫기", role: .cancel) {}
+        }
+        .alert(
+            "모집을 마감하시겠어요?",
+            isPresented: $viewModel.showCloseConfirmation
+        ) {
+            Button("마감하기", role: .destructive) {
+                viewModel.confirmCloseRecruitment()
             }
             Button("닫기", role: .cancel) {}
         }
@@ -191,6 +223,34 @@ struct PostDetailView: View {
             .padding(.top, 12)
             .background(Theme.Color.surface)
         }
+    }
+
+    private var ownerActionButtons: some View {
+        HStack(spacing: 10) {
+            Button {
+                viewModel.closeButtonTapped()
+            } label: {
+                Text(viewModel.isClosed ? "마감됨" : "모집 마감하기")
+                    .font(.scDream(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(Theme.Color.textTertiary, in: RoundedRectangle(cornerRadius: Theme.Radius.button))
+            }
+            .disabled(viewModel.isClosed || viewModel.isSubmitting)
+
+            NavigationLink(value: PostManageRoute.applicants(viewModel.post)) {
+                Text("지원 확인")
+                    .font(.scDream(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+                    .background(Theme.Color.brand, in: RoundedRectangle(cornerRadius: Theme.Radius.button))
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .background(Theme.Color.surface)
     }
 
     private func applyButtonLabel(title: String, background: Color) -> some View {
