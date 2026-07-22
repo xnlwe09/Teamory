@@ -10,6 +10,7 @@ import Supabase
 
 @Observable
 final class SignUpViewModel {
+    var name: String = ""
     var email: String = ""
     var password: String = ""
     var confirmPassword: String = ""
@@ -20,7 +21,8 @@ final class SignUpViewModel {
     private let minPasswordLength = 8
 
     var canSubmit: Bool {
-        email.contains("@")
+        !name.trimmingCharacters(in: .whitespaces).isEmpty
+            && email.contains("@")
             && password.count >= minPasswordLength
             && password == confirmPassword
     }
@@ -36,8 +38,12 @@ final class SignUpViewModel {
         errorMessage = nil
 
         do {
-            // profiles row는 DB 트리거(on_auth_user_created)가 자동으로 생성한다.
-            _ = try await SupabaseManager.client.auth.signUp(email: email, password: password)
+            // profiles row는 DB 트리거(on_auth_user_created)가 metadata의 name으로 자동 생성한다.
+            _ = try await SupabaseManager.client.auth.signUp(
+                email: email,
+                password: password,
+                data: ["name": .string(name.trimmingCharacters(in: .whitespaces))]
+            )
             return true
         } catch {
             print("❌ 회원가입 실패:", error)

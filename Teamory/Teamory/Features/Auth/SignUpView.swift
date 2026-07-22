@@ -8,6 +8,7 @@ import SwiftUI
 struct SignUpView: View {
     @State private var viewModel = SignUpViewModel()
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppSession.self) private var session
 
     let onAuthenticated: () -> Void
 
@@ -15,6 +16,7 @@ struct SignUpView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 16) {
+                    AuthTextField(label: "이름", placeholder: "실명을 입력하세요", text: $viewModel.name)
                     AuthTextField(label: "이메일", placeholder: "example@teamory.com", text: $viewModel.email, keyboardType: .emailAddress)
                     AuthTextField(label: "비밀번호", placeholder: "8자 이상 입력하세요", text: $viewModel.password, isSecure: true)
                     AuthTextField(label: "비밀번호 확인", placeholder: "비밀번호를 다시 입력하세요", text: $viewModel.confirmPassword, isSecure: true)
@@ -72,6 +74,7 @@ struct SignUpView: View {
         Button {
             Task {
                 if await viewModel.signUp() {
+                    session.isNewUser = true
                     onAuthenticated()
                 }
             }
@@ -94,4 +97,5 @@ struct SignUpView: View {
     NavigationStack {
         SignUpView {}
     }
+    .environment(AppSession())
 }
