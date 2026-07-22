@@ -6,7 +6,6 @@
 import Auth
 import Foundation
 import Observation
-import PostgREST
 import Supabase
 
 @Observable
@@ -37,12 +36,8 @@ final class SignUpViewModel {
         errorMessage = nil
 
         do {
-            let response = try await SupabaseManager.client.auth.signUp(email: email, password: password)
-            let defaultName = String(email.split(separator: "@").first ?? "사용자")
-            try await SupabaseManager.client
-                .from("profiles")
-                .insert(NewProfileRow(id: response.user.id, name: defaultName))
-                .execute()
+            // profiles row는 DB 트리거(on_auth_user_created)가 자동으로 생성한다.
+            _ = try await SupabaseManager.client.auth.signUp(email: email, password: password)
             return true
         } catch {
             print("❌ 회원가입 실패:", error)
@@ -50,9 +45,4 @@ final class SignUpViewModel {
             return false
         }
     }
-}
-
-private struct NewProfileRow: Encodable {
-    let id: UUID
-    let name: String
 }
