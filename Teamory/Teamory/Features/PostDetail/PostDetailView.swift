@@ -20,7 +20,6 @@ struct PostDetailView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     header
                     organizerCard
-                    memberProgress
                     infoBoxes
                     descriptionSection
                     positionsSection
@@ -112,22 +111,6 @@ struct PostDetailView: View {
         }
         .padding(14)
         .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
-    }
-
-    private var memberProgress: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("팀원 현황")
-                    .font(.scDream(size: 15, weight: .medium))
-                Spacer()
-                Text("\(viewModel.post.currentMembers) / \(viewModel.post.maxMembers)명")
-                    .font(.scDream(size: 14, weight: .semibold))
-                    .foregroundStyle(Theme.Color.brand)
-            }
-
-            ProgressView(value: Double(viewModel.post.currentMembers), total: Double(viewModel.post.maxMembers))
-                .tint(Theme.Color.brand)
-        }
     }
 
     private var infoBoxes: some View {
