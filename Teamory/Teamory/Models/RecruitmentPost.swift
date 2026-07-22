@@ -31,7 +31,7 @@ struct Organizer: Identifiable, Hashable {
 }
 
 struct RecruitmentPost: Identifiable, Hashable {
-    let id: UUID = UUID()
+    let id: UUID
     let category: RecruitmentCategory
     let title: String
     let deadlineInDays: Int
@@ -43,6 +43,34 @@ struct RecruitmentPost: Identifiable, Hashable {
     let description: String
     let positions: [String]
     let techStack: [String]
+
+    init(
+        id: UUID = UUID(),
+        category: RecruitmentCategory,
+        title: String,
+        deadlineInDays: Int,
+        organizer: Organizer,
+        currentMembers: Int,
+        maxMembers: Int,
+        region: String,
+        activityType: ActivityType,
+        description: String,
+        positions: [String],
+        techStack: [String]
+    ) {
+        self.id = id
+        self.category = category
+        self.title = title
+        self.deadlineInDays = deadlineInDays
+        self.organizer = organizer
+        self.currentMembers = currentMembers
+        self.maxMembers = maxMembers
+        self.region = region
+        self.activityType = activityType
+        self.description = description
+        self.positions = positions
+        self.techStack = techStack
+    }
 
     var dDayText: String { "D-\(deadlineInDays)" }
 }
