@@ -14,9 +14,6 @@ struct UserProfile {
     var githubURL: String
     var portfolioURL: String
     var age: Int?
-    var postCount: Int
-    var applicationCount: Int
-    var bookmarkCount: Int
 
     var initial: String { String(name.prefix(1)) }
 
@@ -28,9 +25,6 @@ struct UserProfile {
         bio: "",
         githubURL: "",
         portfolioURL: "",
-        age: nil,
-        postCount: 0,
-        applicationCount: 0,
-        bookmarkCount: 0
+        age: nil
     )
 }

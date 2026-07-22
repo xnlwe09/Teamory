@@ -11,13 +11,18 @@ struct MyPageView: View {
     @Environment(BookmarkStore.self) private var bookmarkStore
     @Environment(ApplicationStore.self) private var applicationStore
     @Environment(ProfileStore.self) private var profileStore
+    @Environment(PostStore.self) private var postStore
     @State private var showLogoutConfirmation = false
+
+    private var myPostCount: Int {
+        postStore.posts.filter { $0.organizer.id == session.userID }.count
+    }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
                 profileCard(profileStore.profile)
-                statRow(profileStore.profile)
+                statRow()
                 logoutButton
             }
         }
@@ -55,6 +60,7 @@ struct MyPageView: View {
         }
         .task {
             await profileStore.load()
+            await postStore.load()
         }
     }
 
@@ -119,10 +125,10 @@ struct MyPageView: View {
         .background(Theme.Color.background)
     }
 
-    private func statRow(_ profile: UserProfile) -> some View {
+    private func statRow() -> some View {
         HStack(spacing: 0) {
             NavigationLink(value: MyPageRoute.myPosts) {
-                statItem(value: profile.postCount, label: "내 모집글")
+                statItem(value: myPostCount, label: "내 모집글")
             }
             .buttonStyle(.plain)
 

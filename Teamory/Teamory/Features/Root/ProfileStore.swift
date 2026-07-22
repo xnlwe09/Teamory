@@ -86,10 +86,7 @@ private struct ProfileRow: Codable {
             bio: bio,
             githubURL: githubURL,
             portfolioURL: portfolioURL,
-            age: age,
-            postCount: 0,
-            applicationCount: 0,
-            bookmarkCount: 0
+            age: age
         )
     }
 }
