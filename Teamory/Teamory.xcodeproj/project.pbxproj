@@ -14,12 +14,18 @@
 
 /* Begin PBXFileReference section */
 		85071B1C300F076A00E5CE80 /* Teamory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Teamory.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		85071B43300F7B4B00E5CE80 /* Teamory/Config/Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Teamory/Config/Debug.xcconfig; sourceTree = "<group>"; };
+		85071B44300F7B4B00E5CE80 /* Teamory/Config/Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Teamory/Config/Release.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		85071B42300F7B4B00E5CE80 /* Exceptions for "Teamory" folder in "Teamory" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Config/Debug.xcconfig,
+				Config/Release.xcconfig,
+				Config/Secrets.xcconfig,
+				Config/Secrets.xcconfig.template,
 				Info.plist,
 			);
 			target = 85071B1B300F076A00E5CE80 /* Teamory */;
@@ -56,6 +62,8 @@
 			children = (
 				85071B1E300F076A00E5CE80 /* Teamory */,
 				85071B1D300F076A00E5CE80 /* Products */,
+				85071B43300F7B4B00E5CE80 /* Teamory/Config/Debug.xcconfig */,
+				85071B44300F7B4B00E5CE80 /* Teamory/Config/Release.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -156,6 +164,7 @@
 /* Begin XCBuildConfiguration section */
 		85071B25300F076B00E5CE80 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 85071B43300F7B4B00E5CE80 /* Teamory/Config/Debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -220,6 +229,7 @@
 		};
 		85071B26300F076B00E5CE80 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 85071B44300F7B4B00E5CE80 /* Teamory/Config/Release.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
