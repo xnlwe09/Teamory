@@ -50,10 +50,9 @@ struct PostDetailView: View {
                 applicationStore.submit(post: route.post, draft: draft)
             }
         }
-        .confirmationDialog(
+        .alert(
             "지원을 취소하시겠어요?",
-            isPresented: $viewModel.showCancelConfirmation,
-            titleVisibility: .visible
+            isPresented: $viewModel.showCancelConfirmation
         ) {
             Button("지원 취소", role: .destructive) {
                 viewModel.confirmCancelApplication(applicationStore: applicationStore)

@@ -37,10 +37,9 @@ struct MyPageView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Color.clear.frame(height: tabBarBottomInset)
         }
-        .confirmationDialog(
+        .alert(
             "로그아웃 하시겠어요?",
-            isPresented: $showLogoutConfirmation,
-            titleVisibility: .visible
+            isPresented: $showLogoutConfirmation
         ) {
             Button("로그아웃", role: .destructive) {
                 session.isAuthenticated = false
