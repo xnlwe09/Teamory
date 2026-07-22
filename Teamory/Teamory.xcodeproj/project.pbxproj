@@ -10,6 +10,8 @@
 		85071B3A300F7B3F00E5CE80 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B3B300F7B3F00E5CE80 /* Supabase */; };
 		85071B3C300F7B4B00E5CE80 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B3D300F7B4B00E5CE80 /* Nuke */; };
 		85071B3E300F7B4B00E5CE80 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B3F300F7B4B00E5CE80 /* NukeUI */; };
+		85071B45300F7B4B00E5CE80 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B46300F7B4B00E5CE80 /* Auth */; };
+		85071B47300F7B4B00E5CE80 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 85071B48300F7B4B00E5CE80 /* PostgREST */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -51,6 +53,8 @@
 				85071B3A300F7B3F00E5CE80 /* Supabase in Frameworks */,
 				85071B3C300F7B4B00E5CE80 /* Nuke in Frameworks */,
 				85071B3E300F7B4B00E5CE80 /* NukeUI in Frameworks */,
+				85071B45300F7B4B00E5CE80 /* Auth in Frameworks */,
+				85071B47300F7B4B00E5CE80 /* PostgREST in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,6 +102,8 @@
 				85071B3B300F7B3F00E5CE80 /* Supabase */,
 				85071B3D300F7B4B00E5CE80 /* Nuke */,
 				85071B3F300F7B4B00E5CE80 /* NukeUI */,
+				85071B46300F7B4B00E5CE80 /* Auth */,
+				85071B48300F7B4B00E5CE80 /* PostgREST */,
 			);
 			productName = Teamory;
 			productReference = 85071B1C300F076A00E5CE80 /* Teamory.app */;
@@ -388,6 +394,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 85071B39300F7B3F00E5CE80 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		85071B46300F7B4B00E5CE80 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 85071B39300F7B3F00E5CE80 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		85071B48300F7B4B00E5CE80 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 85071B39300F7B3F00E5CE80 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
 		};
 		85071B3D300F7B4B00E5CE80 /* Nuke */ = {
 			isa = XCSwiftPackageProductDependency;
