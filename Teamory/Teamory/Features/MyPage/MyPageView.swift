@@ -9,6 +9,8 @@ struct MyPageView: View {
     @State private var viewModel = MyPageViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
     @Environment(AppSession.self) private var session
+    @Environment(BookmarkStore.self) private var bookmarkStore
+    @Environment(ApplicationStore.self) private var applicationStore
     @State private var showLogoutConfirmation = false
 
     var body: some View {
@@ -117,11 +119,30 @@ struct MyPageView: View {
 
     private func statRow(_ profile: UserProfile) -> some View {
         HStack(spacing: 0) {
-            statItem(value: profile.postCount, label: "내 모집글")
+            NavigationLink {
+                MyPostsView()
+            } label: {
+                statItem(value: profile.postCount, label: "내 모집글")
+            }
+            .buttonStyle(.plain)
+
             Divider().frame(height: 44)
-            statItem(value: profile.applicationCount, label: "지원 현황")
+
+            NavigationLink {
+                ApplicationsView()
+            } label: {
+                statItem(value: applicationStore.applications.count, label: "지원 현황")
+            }
+            .buttonStyle(.plain)
+
             Divider().frame(height: 44)
-            statItem(value: profile.bookmarkCount, label: "북마크")
+
+            NavigationLink {
+                BookmarksView()
+            } label: {
+                statItem(value: bookmarkStore.bookmarkedIDs.count, label: "북마크")
+            }
+            .buttonStyle(.plain)
         }
         .padding(.vertical, 20)
         .overlay(alignment: .bottom) {
@@ -147,4 +168,6 @@ struct MyPageView: View {
         MyPageView()
     }
     .environment(AppSession())
+    .environment(BookmarkStore())
+    .environment(ApplicationStore())
 }
