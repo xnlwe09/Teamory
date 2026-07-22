@@ -6,21 +6,19 @@
 import SwiftUI
 
 struct MyPageView: View {
-    @State private var viewModel = MyPageViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
     @Environment(AppSession.self) private var session
     @Environment(BookmarkStore.self) private var bookmarkStore
     @Environment(ApplicationStore.self) private var applicationStore
+    @Environment(ProfileStore.self) private var profileStore
     @State private var showLogoutConfirmation = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                if let profile = viewModel.profile {
-                    profileCard(profile)
-                    statRow(profile)
-                    logoutButton
-                }
+                profileCard(profileStore.profile)
+                statRow(profileStore.profile)
+                logoutButton
             }
         }
         .background(Theme.Color.surface)
@@ -48,9 +46,6 @@ struct MyPageView: View {
                 session.isAuthenticated = false
             }
             Button("취소", role: .cancel) {}
-        }
-        .task {
-            await viewModel.loadProfile()
         }
     }
 
@@ -80,7 +75,7 @@ struct MyPageView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(profile.name)
                         .font(.scDream(size: 19, weight: .semibold))
-                    Text(profile.role)
+                    Text(profile.roles.joined(separator: " · "))
                         .font(.scDream(size: 14, weight: .medium))
                         .foregroundStyle(Theme.Color.brand)
                     Text(profile.school)
@@ -100,7 +95,7 @@ struct MyPageView: View {
             }
 
             NavigationLink {
-                UnderDevelopmentView(title: "프로필 수정")
+                EditProfileView()
             } label: {
                 Text("프로필 수정")
                     .font(.scDream(size: 15, weight: .medium))
@@ -170,4 +165,5 @@ struct MyPageView: View {
     .environment(AppSession())
     .environment(BookmarkStore())
     .environment(ApplicationStore())
+    .environment(ProfileStore())
 }

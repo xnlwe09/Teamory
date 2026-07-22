@@ -6,12 +6,31 @@
 import Foundation
 
 struct UserProfile {
-    let name: String
-    let initial: String
-    let role: String
-    let school: String
-    let techStack: [String]
-    let postCount: Int
-    let applicationCount: Int
-    let bookmarkCount: Int
+    var name: String
+    var school: String
+    var roles: [String]
+    var techStack: [String]
+    var bio: String
+    var githubURL: String
+    var portfolioURL: String
+    var age: Int?
+    var postCount: Int
+    var applicationCount: Int
+    var bookmarkCount: Int
+
+    var initial: String { String(name.prefix(1)) }
+
+    static let empty = UserProfile(
+        name: "",
+        school: "",
+        roles: [],
+        techStack: [],
+        bio: "",
+        githubURL: "",
+        portfolioURL: "",
+        age: nil,
+        postCount: 0,
+        applicationCount: 0,
+        bookmarkCount: 0
+    )
 }
