@@ -12,6 +12,10 @@ struct CreatePostView: View {
     @State private var isMaxCustomInput = false
     @State private var minMembersText = ""
     @State private var maxMembersText = ""
+    @State private var isMinAgeCustomInput = false
+    @State private var isMaxAgeCustomInput = false
+    @State private var minAgeText = ""
+    @State private var maxAgeText = ""
 
     let onPosted: () -> Void
 
@@ -236,23 +240,59 @@ struct CreatePostView: View {
             Text("지원 가능 나이")
                 .font(.scDream(size: 15, weight: .semibold))
 
-            Picker("나이 제한", selection: $viewModel.ageRangeMode) {
-                ForEach(AgeRangeMode.allCases) { mode in
-                    Text(mode.rawValue).tag(mode)
-                }
+            HStack(spacing: 10) {
+                ageField(title: "최소", value: $viewModel.minAge, isCustomInput: $isMinAgeCustomInput, customText: $minAgeText)
+                ageField(title: "최대", value: $viewModel.maxAge, isCustomInput: $isMaxAgeCustomInput, customText: $maxAgeText)
             }
-            .pickerStyle(.segmented)
+        }
+    }
 
-            if viewModel.ageRangeMode != .noLimit {
+    private func ageField(title: String, value: Binding<Int?>, isCustomInput: Binding<Bool>, customText: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.scDream(size: 12.5))
+                .foregroundStyle(Theme.Color.textTertiary)
+
+            if isCustomInput.wrappedValue {
+                HStack {
+                    TextField("직접 입력", text: customText)
+                        .font(.scDream(size: 15, weight: .medium))
+                        .keyboardType(.numberPad)
+                        .onChange(of: customText.wrappedValue) { _, newValue in
+                            value.wrappedValue = Int(newValue)
+                        }
+                    Text("세")
+                        .font(.scDream(size: 15, weight: .medium))
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Button {
+                        isCustomInput.wrappedValue = false
+                    } label: {
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Theme.Color.textTertiary)
+                    }
+                }
+                .padding(14)
+                .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
+            } else {
                 Menu {
+                    Button("제한없음") {
+                        value.wrappedValue = nil
+                    }
+                    Divider()
+                    Button("직접 입력") {
+                        customText.wrappedValue = ""
+                        isCustomInput.wrappedValue = true
+                    }
                     ForEach(viewModel.ageOptions, id: \.self) { age in
                         Button("\(age)세") {
-                            viewModel.ageValue = age
+                            value.wrappedValue = age
                         }
                     }
                 } label: {
                     HStack {
-                        Text(ageRangeSummaryText)
+                        Text(value.wrappedValue.map { "\($0)세" } ?? "제한없음")
                             .font(.scDream(size: 15, weight: .medium))
                             .foregroundStyle(.primary)
                         Spacer()
@@ -261,19 +301,13 @@ struct CreatePostView: View {
                             .foregroundStyle(Theme.Color.textTertiary)
                     }
                     .padding(14)
+                    .frame(maxWidth: .infinity)
                     .background(Theme.Color.background, in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
             }
         }
-    }
-
-    private var ageRangeSummaryText: String {
-        switch viewModel.ageRangeMode {
-        case .minOnly: return "\(viewModel.ageValue)세 이상"
-        case .maxOnly: return "\(viewModel.ageValue)세 이하"
-        case .noLimit: return "제한없음"
-        }
+        .frame(maxWidth: .infinity)
     }
 
     private var deadlineSection: some View {
