@@ -48,7 +48,7 @@ struct PostDetailView: View {
                     }
                 } else {
                     BookmarkButton(isBookmarked: bookmarkStore.isBookmarked(viewModel.post.id)) {
-                        bookmarkStore.toggle(viewModel.post.id)
+                        Task { await bookmarkStore.toggle(viewModel.post.id) }
                     }
                 }
             }

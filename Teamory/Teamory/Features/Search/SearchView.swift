@@ -78,7 +78,7 @@ struct SearchView: View {
                 ForEach(viewModel.filteredPosts(from: postStore.posts)) { post in
                     NavigationLink(value: post) {
                         RecruitmentPostCard(post: post, isBookmarked: bookmarkStore.isBookmarked(post.id)) {
-                            bookmarkStore.toggle(post.id)
+                            Task { await bookmarkStore.toggle(post.id) }
                         }
                     }
                     .buttonStyle(.plain)

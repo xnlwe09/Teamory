@@ -19,7 +19,7 @@ struct BookmarksView: View {
                 ForEach(bookmarkedPosts) { post in
                     NavigationLink(value: post) {
                         RecruitmentPostCard(post: post, isBookmarked: true) {
-                            bookmarkStore.toggle(post.id)
+                            Task { await bookmarkStore.toggle(post.id) }
                         }
                     }
                     .buttonStyle(.plain)
