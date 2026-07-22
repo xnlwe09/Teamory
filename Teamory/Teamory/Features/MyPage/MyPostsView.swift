@@ -7,7 +7,6 @@ import SwiftUI
 
 /// 내가 작성한 모집글 목록. 실제 작성자 구분 데이터가 없어 임시로 전체 목업 게시글을 보여준다.
 struct MyPostsView: View {
-    @Environment(BookmarkStore.self) private var bookmarkStore
     @State private var posts: [RecruitmentPost] = []
 
     var body: some View {
@@ -15,9 +14,7 @@ struct MyPostsView: View {
             LazyVStack(spacing: 16) {
                 ForEach(posts) { post in
                     NavigationLink(value: post) {
-                        RecruitmentPostCard(post: post, isBookmarked: bookmarkStore.isBookmarked(post.id)) {
-                            bookmarkStore.toggle(post.id)
-                        }
+                        RecruitmentPostCard(post: post, showBookmark: false)
                     }
                     .buttonStyle(.plain)
                 }
@@ -28,7 +25,7 @@ struct MyPostsView: View {
         .navigationTitle("내 모집글")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(for: RecruitmentPost.self) { post in
-            PostDetailView(post: post)
+            PostDetailView(post: post, isOwnedByMe: true)
         }
         .overlay {
             if posts.isEmpty {
@@ -47,4 +44,5 @@ struct MyPostsView: View {
         MyPostsView()
     }
     .environment(BookmarkStore())
+    .environment(ApplicationStore())
 }
