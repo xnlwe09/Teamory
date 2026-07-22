@@ -8,6 +8,8 @@ import SwiftUI
 struct MyPageView: View {
     @State private var viewModel = MyPageViewModel()
     @Environment(\.tabBarBottomInset) private var tabBarBottomInset
+    @Environment(AppSession.self) private var session
+    @State private var showLogoutConfirmation = false
 
     var body: some View {
         ScrollView {
@@ -15,6 +17,7 @@ struct MyPageView: View {
                 if let profile = viewModel.profile {
                     profileCard(profile)
                     statRow(profile)
+                    logoutButton
                 }
             }
         }
@@ -34,8 +37,29 @@ struct MyPageView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             Color.clear.frame(height: tabBarBottomInset)
         }
+        .confirmationDialog(
+            "로그아웃 하시겠어요?",
+            isPresented: $showLogoutConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("로그아웃", role: .destructive) {
+                session.isAuthenticated = false
+            }
+            Button("취소", role: .cancel) {}
+        }
         .task {
             await viewModel.loadProfile()
+        }
+    }
+
+    private var logoutButton: some View {
+        Button {
+            showLogoutConfirmation = true
+        } label: {
+            Text("로그아웃")
+                .font(.scDream(size: 14.5, weight: .medium))
+                .foregroundStyle(Theme.Color.textTertiary)
+                .padding(.vertical, 16)
         }
     }
 
@@ -122,4 +146,5 @@ struct MyPageView: View {
     NavigationStack {
         MyPageView()
     }
+    .environment(AppSession())
 }
