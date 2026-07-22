@@ -45,7 +45,9 @@ struct RootTabView: View {
             .ignoresSafeArea(.container, edges: .bottom)
         }
         .sheet(isPresented: $showCreatePost) {
-            CreatePostView {}
+            NavigationStack {
+                CreatePostView {}
+            }
         }
     }
 

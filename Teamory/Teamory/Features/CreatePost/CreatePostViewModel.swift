@@ -37,6 +37,39 @@ final class CreatePostViewModel {
     let techStackOptions = TechStackCatalog.options
     let dropdownMemberRange = Array(1...8)
 
+    private let editingPostID: RecruitmentPost.ID?
+    private let originalOrganizer: Organizer?
+    private let originalCurrentMembers: Int?
+
+    var isEditing: Bool { editingPostID != nil }
+
+    init() {
+        editingPostID = nil
+        originalOrganizer = nil
+        originalCurrentMembers = nil
+    }
+
+    init(editing post: RecruitmentPost) {
+        editingPostID = post.id
+        originalOrganizer = post.organizer
+        originalCurrentMembers = post.currentMembers
+
+        title = post.title
+        selectedCategory = post.category
+        minMembers = post.currentMembers
+        maxMembers = post.maxMembers
+        description = post.description
+        deadlineDate = Calendar.current.date(byAdding: .day, value: post.deadlineInDays, to: Date()) ?? Date()
+        activityType = post.activityType
+        region = post.region
+
+        selectedPositions = Set(post.positions.filter { PositionCatalog.options.contains($0) })
+        customPositions = post.positions.filter { !PositionCatalog.options.contains($0) }
+
+        selectedTechStack = Set(post.techStack.filter { TechStackCatalog.options.contains($0) })
+        customTechStack = post.techStack.filter { !TechStackCatalog.options.contains($0) }
+    }
+
     var canPost: Bool {
         !title.trimmingCharacters(in: .whitespaces).isEmpty
             && selectedCategory != nil
@@ -99,6 +132,30 @@ final class CreatePostViewModel {
         if minMembers > maxMembers {
             minMembers = maxMembers
         }
+    }
+
+    func buildPost() -> RecruitmentPost {
+        let today = Calendar.current.startOfDay(for: Date())
+        let targetDay = Calendar.current.startOfDay(for: deadlineDate)
+        let deadlineInDays = max(0, Calendar.current.dateComponents([.day], from: today, to: targetDay).day ?? 0)
+
+        let positions = positionOptions.filter { selectedPositions.contains($0) } + customPositions
+        let techStack = techStackOptions.filter { selectedTechStack.contains($0) } + customTechStack
+
+        return RecruitmentPost(
+            id: editingPostID ?? UUID(),
+            category: selectedCategory ?? .etc,
+            title: title.trimmingCharacters(in: .whitespaces),
+            deadlineInDays: deadlineInDays,
+            organizer: originalOrganizer ?? Organizer(name: "나", role: positions.first ?? "", initial: "나"),
+            currentMembers: originalCurrentMembers ?? minMembers,
+            maxMembers: maxMembers,
+            region: region,
+            activityType: activityType,
+            description: description.trimmingCharacters(in: .whitespacesAndNewlines),
+            positions: positions,
+            techStack: techStack
+        )
     }
 
     func post() async {

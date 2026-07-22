@@ -6,8 +6,9 @@
 import SwiftUI
 
 struct CreatePostView: View {
-    @State private var viewModel = CreatePostViewModel()
+    @State private var viewModel: CreatePostViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(PostStore.self) private var postStore
     @State private var isMinCustomInput = false
     @State private var isMaxCustomInput = false
     @State private var minMembersText = ""
@@ -19,49 +20,62 @@ struct CreatePostView: View {
 
     let onPosted: () -> Void
 
+    init(existingPost: RecruitmentPost? = nil, onPosted: @escaping () -> Void = {}) {
+        if let existingPost {
+            _viewModel = State(initialValue: CreatePostViewModel(editing: existingPost))
+        } else {
+            _viewModel = State(initialValue: CreatePostViewModel())
+        }
+        self.onPosted = onPosted
+    }
+
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    titleSection
-                    categorySection
-                    positionSection
-                    techStackSection
-                    teamSizeSection
-                    ageRangeSection
-                    deadlineSection
-                    activityTypeSection
-                    regionSection
-                    descriptionSection
-                }
-                .padding(20)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                titleSection
+                categorySection
+                positionSection
+                techStackSection
+                teamSizeSection
+                ageRangeSection
+                deadlineSection
+                activityTypeSection
+                regionSection
+                descriptionSection
             }
-            .background(Theme.Color.surface)
-            .navigationTitle("모집글 작성")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("게시") {
-                        Task {
-                            await viewModel.post()
-                            onPosted()
-                            dismiss()
+            .padding(20)
+        }
+        .background(Theme.Color.surface)
+        .navigationTitle(viewModel.isEditing ? "모집글 수정" : "모집글 작성")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(viewModel.isEditing ? "완료" : "게시") {
+                    Task {
+                        await viewModel.post()
+                        let post = viewModel.buildPost()
+                        if viewModel.isEditing {
+                            postStore.update(post)
+                        } else {
+                            postStore.add(post)
                         }
+                        onPosted()
+                        dismiss()
                     }
-                    .font(.scDream(size: 15, weight: .semibold))
-                    .disabled(!viewModel.canPost || viewModel.isSubmitting)
                 }
+                .font(.scDream(size: 15, weight: .semibold))
+                .disabled(!viewModel.canPost || viewModel.isSubmitting)
             }
-            .alert("포지션 추가", isPresented: $viewModel.isAddingPosition) {
-                TextField("포지션 이름", text: $viewModel.newPositionText)
-                Button("추가") { viewModel.addCustomPosition() }
-                Button("취소", role: .cancel) { viewModel.newPositionText = "" }
-            }
-            .alert("기술 스택 추가", isPresented: $viewModel.isAddingTechStack) {
-                TextField("기술 스택 이름", text: $viewModel.newTechStackText)
-                Button("추가") { viewModel.addCustomTechStack() }
-                Button("취소", role: .cancel) { viewModel.newTechStackText = "" }
-            }
+        }
+        .alert("포지션 추가", isPresented: $viewModel.isAddingPosition) {
+            TextField("포지션 이름", text: $viewModel.newPositionText)
+            Button("추가") { viewModel.addCustomPosition() }
+            Button("취소", role: .cancel) { viewModel.newPositionText = "" }
+        }
+        .alert("기술 스택 추가", isPresented: $viewModel.isAddingTechStack) {
+            TextField("기술 스택 이름", text: $viewModel.newTechStackText)
+            Button("추가") { viewModel.addCustomTechStack() }
+            Button("취소", role: .cancel) { viewModel.newTechStackText = "" }
         }
     }
 
@@ -387,5 +401,8 @@ struct CreatePostView: View {
 }
 
 #Preview {
-    CreatePostView {}
+    NavigationStack {
+        CreatePostView {}
+    }
+    .environment(PostStore())
 }

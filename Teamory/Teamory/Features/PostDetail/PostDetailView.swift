@@ -67,8 +67,8 @@ struct PostDetailView: View {
         }
         .navigationDestination(for: PostManageRoute.self) { route in
             switch route {
-            case .edit:
-                UnderDevelopmentView(title: "모집글 수정")
+            case .edit(let post):
+                CreatePostView(existingPost: post)
             case .applicants(let post):
                 ApplicantsView(post: post)
             }
@@ -269,4 +269,5 @@ struct PostDetailView: View {
     }
     .environment(BookmarkStore())
     .environment(ApplicationStore())
+    .environment(PostStore())
 }
