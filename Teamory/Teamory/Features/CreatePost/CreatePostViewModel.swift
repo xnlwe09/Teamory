@@ -158,10 +158,4 @@ final class CreatePostViewModel {
         )
     }
 
-    func post() async {
-        isSubmitting = true
-        defer { isSubmitting = false }
-        // TODO: Supabase 연동 후 실제 모집글 등록 API 호출로 교체
-        try? await Task.sleep(for: .milliseconds(400))
-    }
 }

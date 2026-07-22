@@ -52,13 +52,14 @@ struct CreatePostView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(viewModel.isEditing ? "완료" : "게시") {
                     Task {
-                        await viewModel.post()
+                        viewModel.isSubmitting = true
                         let post = viewModel.buildPost()
                         if viewModel.isEditing {
-                            postStore.update(post)
+                            await postStore.update(post)
                         } else {
-                            postStore.add(post)
+                            await postStore.add(post)
                         }
+                        viewModel.isSubmitting = false
                         onPosted()
                         dismiss()
                     }

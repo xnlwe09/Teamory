@@ -40,6 +40,9 @@ struct HomeView: View {
         .navigationDestination(for: RecruitmentPost.self) { post in
             PostDetailView(post: post)
         }
+        .task {
+            await postStore.load()
+        }
     }
 
     private var logoBar: some View {
