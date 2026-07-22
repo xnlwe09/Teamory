@@ -231,7 +231,7 @@ struct EditProfileView: View {
                 Text("포트폴리오 URL (선택)")
                     .font(.scDream(size: 15, weight: .semibold))
 
-                TextField("https://...", text: $viewModel.portfolioURL)
+                TextField("", text: $viewModel.portfolioURL, prompt: Text("https://...").foregroundStyle(Theme.Color.textTertiary))
                     .font(.scDream(size: 14.5))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
