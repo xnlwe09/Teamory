@@ -14,7 +14,9 @@ struct AppRootView: View {
 
     var body: some View {
         Group {
-            if session.isAuthenticated {
+            if session.isRestoringSession {
+                ProgressView()
+            } else if session.isAuthenticated {
                 RootTabView()
             } else {
                 NavigationStack {
@@ -29,6 +31,9 @@ struct AppRootView: View {
         .environment(applicationStore)
         .environment(profileStore)
         .environment(postStore)
+        .task {
+            await session.restoreSession()
+        }
     }
 }
 

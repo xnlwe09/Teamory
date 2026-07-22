@@ -3,8 +3,10 @@
 //  Teamory
 //
 
+import Auth
 import Foundation
 import Observation
+import Supabase
 
 @Observable
 final class LoginViewModel {
@@ -21,8 +23,13 @@ final class LoginViewModel {
         isSubmitting = true
         defer { isSubmitting = false }
         errorMessage = nil
-        // TODO: Supabase Auth 연동 후 실제 로그인 API 호출로 교체
-        try? await Task.sleep(for: .milliseconds(400))
-        return true
+
+        do {
+            try await SupabaseManager.client.auth.signIn(email: email, password: password)
+            return true
+        } catch {
+            errorMessage = "이메일 또는 비밀번호가 올바르지 않아요."
+            return false
+        }
     }
 }

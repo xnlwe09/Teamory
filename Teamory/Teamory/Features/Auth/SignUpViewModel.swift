@@ -3,8 +3,11 @@
 //  Teamory
 //
 
+import Auth
 import Foundation
 import Observation
+import PostgREST
+import Supabase
 
 @Observable
 final class SignUpViewModel {
@@ -32,8 +35,23 @@ final class SignUpViewModel {
         isSubmitting = true
         defer { isSubmitting = false }
         errorMessage = nil
-        // TODO: Supabase Auth 연동 후 실제 회원가입 API 호출로 교체
-        try? await Task.sleep(for: .milliseconds(400))
-        return true
+
+        do {
+            let response = try await SupabaseManager.client.auth.signUp(email: email, password: password)
+            let defaultName = String(email.split(separator: "@").first ?? "사용자")
+            try await SupabaseManager.client
+                .from("profiles")
+                .insert(NewProfileRow(id: response.user.id, name: defaultName))
+                .execute()
+            return true
+        } catch {
+            errorMessage = "회원가입에 실패했어요. 다시 시도해주세요."
+            return false
+        }
     }
+}
+
+private struct NewProfileRow: Encodable {
+    let id: UUID
+    let name: String
 }

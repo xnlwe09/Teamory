@@ -49,7 +49,7 @@ struct MyPageView: View {
             isPresented: $showLogoutConfirmation
         ) {
             Button("로그아웃", role: .destructive) {
-                session.isAuthenticated = false
+                Task { await session.signOut() }
             }
             Button("취소", role: .cancel) {}
         }
